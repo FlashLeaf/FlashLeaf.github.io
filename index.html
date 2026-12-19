@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nayan Paleja — network & security engineer</title>
+<meta name="claude:search" content="A personal portfolio for a network and security engineer with projects, experience, skills, certifications and contact details. The name decodes from hexadecimal on load over a drifting network map that reacts to the cursor, and a live demo lets visitors tamper with a hash-chained career log and watch verification catch it. Stone-white page with cobalt and yellow accents, like a resume site or engineering spec sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, exact, confident; an engineer's own record, no slogans.
+   IDEA: a network engineer's spec sheet: the page behaves like a live topology map and a signed log.
+   PICTURE: the name decodes from hex over a drifting node map that wires itself to the cursor; later, a tamper-evident chain to try.
+   COLOUR and TYPE: stone white, graphite ink, signal cobalt, patch-cable yellow used three times; Schibsted Grotesk throughout, Plex Mono only for hashes and figures.
+   LAYOUT: a huge left-aligned name, then a sticky-timeline career, two project spreads, plain skill columns, a big contact line. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F2F3EF,#16181B);--bg2:light-dark(#E8EAE4,#1D2024);--ink:light-dark(#15171A,#EDEEEA);--dim:light-dark(#5E636B,#9EA3AB);
+--rule:light-dark(rgb(21 23 26/.12),rgb(237 238 234/.12));--blue:light-dark(#2F3CFF,#7C86FF);--yel:#FFD23F;--red:light-dark(#D7261E,#FF6B5E);--card:light-dark(#FAFAF7,#1B1E22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(34px,5vw,52px);margin-bottom:36px}
+h3{font-size:24px;letter-spacing:-.02em;line-height:1.2}
+p{margin:0 0 14px;max-width:66ch}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.alt{background:var(--bg2)}
+#progress{position:fixed;left:0;top:0;width:3px;height:100%;background:var(--blue);transform-origin:top;transform:scaleY(0);z-index:20}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:12px max(5vw,18px)}
+nav b{font-weight:800;margin-right:auto;letter-spacing:-.02em}
+nav a{text-decoration:none;color:var(--dim);font-size:15px;padding:8px 0}
+nav a:hover{color:var(--ink)}
+.btn{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 15px "Schibsted Grotesk",sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;padding:clamp(40px,6vw,80px) max(5vw,18px) clamp(40px,5vw,64px);overflow:hidden;border-bottom:1px solid var(--rule)}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%}
+.name{font-size:clamp(64px,15vw,212px);font-weight:900;letter-spacing:-.055em;line-height:.86;margin:0 0 28px}
+.name span{display:block}
+.name .ch{display:inline;transition:color .2s}
+.name .ch.scr{color:var(--blue);font-family:"IBM Plex Mono",monospace;font-weight:500}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.lead{font-size:clamp(20px,2.4vw,26px);line-height:1.35;max-width:30ch;margin:0}
+.meta{color:var(--dim);font-size:15px;margin:0 0 18px}
+.meta .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1fa463;margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 rgb(31 164 99/.5);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgb(31 164 99/0)}100%{box-shadow:0 0 0 0 rgb(31 164 99/0)}}
+/* marquee */
+.marq{overflow:hidden;border-bottom:1px solid var(--rule);padding:18px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq ul{display:flex;gap:56px;margin:0;padding:0;list-style:none;width:max-content;animation:slide 38s linear infinite}
+.marq li{font-size:22px;font-weight:700;color:var(--dim);white-space:nowrap;letter-spacing:-.01em}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.about .big{font-size:clamp(22px,2.6vw,30px);line-height:1.35;letter-spacing:-.015em;max-width:none}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.stats div{padding:22px 0;border-bottom:1px solid var(--rule)}
+.stats div:nth-child(odd){padding-right:20px;border-right:1px solid var(--rule)}
+.stats div:nth-child(even){padding-left:20px}
+.stats b{display:block;font:500 clamp(36px,5vw,56px)/1 "IBM Plex Mono",monospace;letter-spacing:-.04em;margin-bottom:8px}
+.stats span{color:var(--dim);font-size:15px;line-height:1.4;display:block}
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.card{background:var(--card);border:1px solid var(--rule);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--blue)}
+.card svg{width:100%;height:auto;margin:8px 0 22px}
+.card .flow{stroke-dasharray:6 6}
+.card:hover .flow{animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.tags{color:var(--dim);font-size:14px;margin:10px 0 18px}
+.card ul{margin:0 0 22px;padding-left:20px}
+.card li{margin-bottom:9px}
+.card .go{margin-top:auto;font-weight:700;color:var(--blue);text-decoration:none}
+.card .go:hover{text-decoration:underline;text-underline-offset:4px}
+/* chain demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
+.status{display:inline-block;font-weight:700;font-size:15px;padding:8px 14px;border-radius:6px;background:color-mix(in srgb,#1fa463 14%,transparent);color:light-dark(#13723f,#5fd394);margin-bottom:20px}
+.status.bad{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.status.wait{background:color-mix(in srgb,var(--yel) 30%,transparent);color:light-dark(#6b5600,#ffe07a)}
+ol.chain{list-style:none;margin:0;padding:0}
+.blk{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;padding:14px 16px;background:var(--card);border:1px solid var(--rule);border-left:4px solid #1fa463}
+.blk+.blk{margin-top:18px}
+.blk+.blk::before{content:"";position:absolute;left:30px;top:-19px;height:18px;border-left:2px solid #1fa463}
+.blk .n{font:500 14px "IBM Plex Mono";color:var(--dim);grid-row:span 3;padding-top:2px}
+.blk .when{font-size:14px;color:var(--dim)}
+.blk .what{font-weight:700;outline:none;border-radius:3px;cursor:text;padding:1px 4px;margin:-1px -4px}
+.blk .what:hover,.blk .what:focus{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.blk .h{font:400 12.5px/1.5 "IBM Plex Mono";color:var(--dim);overflow-wrap:anywhere}
+.blk.bad{border-left-color:var(--red)}.blk.bad .h i:last-child{color:var(--red);font-style:normal}
+.blk.bad .flag{display:block}
+.blk .flag{display:none;grid-column:2;font-size:13px;font-weight:700;color:var(--red)}
+.blk.after{border-left-color:var(--yel)}
+.blk.bad::before,.blk.after::before{border-color:var(--red)}
+.blk i{font-style:normal}
+.blk.checking{animation:scan .45s ease}
+@keyframes scan{50%{background:color-mix(in srgb,var(--blue) 12%,var(--card))}}
+.hint{color:var(--dim);font-size:15px}
+/* experience */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--rule)}
+.tl .fill{position:absolute;left:0;top:0;width:2px;height:100%;background:var(--blue);transform-origin:top;transform:scaleY(0)}
+.job{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:12px 48px;padding:0 0 64px}
+.job:last-child{padding-bottom:0}
+.job .side{position:sticky;top:96px;align-self:start}
+.job .side::before{content:"";position:absolute;left:-35px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:2px solid var(--blue)}
+.job h3{margin-bottom:6px}
+.job .org{font-weight:700}
+.job .when{color:var(--dim);font-size:15px}
+.job ul{margin:0;padding-left:20px}
+.job li{margin-bottom:10px;max-width:68ch}
+/* skills + creds */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}
+.skills h3{font-size:18px;margin-bottom:10px}
+.skills p{color:var(--dim);font-size:16px}
+.creds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.award{background:var(--yel);color:#15171A;padding:28px;margin-bottom:36px}
+.award h3{margin-bottom:8px}
+.award p{margin:0}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:14px 0;border-bottom:1px solid var(--rule);font-weight:700}
+.list li span{display:block;font-weight:400;color:var(--dim);font-size:15px}
+/* contact */
+.contact h2{font-size:clamp(48px,9vw,128px);letter-spacing:-.05em;line-height:.9;margin-bottom:36px}
+.contact .mail{font-size:clamp(22px,3.4vw,40px);font-weight:700;letter-spacing:-.02em;text-decoration:none;border-bottom:3px solid var(--blue);overflow-wrap:anywhere}
+.contact .mail:hover{color:var(--blue)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
+footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--dim);font-size:14px}
+@media(max-width:900px){.herogrid,.about,.proj,.demo,.creds{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.job{grid-template-columns:minmax(0,1fr)}.job .side{position:static}}
+@media(max-width:600px){.skills{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto;padding-top:96px}nav a{font-size:14px}.stats div:nth-child(odd){padding-right:12px}.stats div:nth-child(even){padding-left:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<nav aria-label="Sections"><div class="wrap">
+<b>Nayan Paleja</b>
+<a href="#work">Work</a><a href="#demo">Try it</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero">
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+<h1 class="name" id="name" aria-label="Nayan Paleja"><span>Nayan</span><span>Paleja</span></h1>
+<div class="herogrid">
+<p class="lead">Network engineer with a security core. I build and secure enterprise networks, and I investigate malware, fraud and tampering.</p>
+<div>
+<p class="meta"><span class="dot" aria-hidden="true"></span>Mumbai, India · open to SOC, detection engineering and security engineering roles</p>
+<div class="row"><a class="btn solid mag" href="#work">See my work</a><a class="btn mag" href="#contact">Email me</a></div>
+</div>
+</div>
+</div>
+</header>
+
+<div class="marq" aria-label="Platforms I work with"><ul id="marq"></ul></div>
+
+<section class="band" aria-labelledby="about-h"><div class="wrap about">
+<div>
+<h2 id="about-h">About</h2>
+<p class="big">I deliver network and firewall work for banking, insurance, manufacturing and media clients, and I bring a forensics background to it: malware analysis for a UK lab, live cybercrime cases for the Government of Maharashtra, and SIEM work in Splunk.</p>
+</div>
+<div class="stats" id="stats">
+<div><b data-n="30" data-s="+">0</b><span>insurance branches deployed on HPE Aruba</span></div>
+<div><b data-n="50" data-s="+">0</b><span>malware samples analysed and mapped to MITRE ATT&amp;CK</span></div>
+<div><b data-n="50000" data-s="+">0</b><span>security and transaction events investigated in Splunk</span></div>
+<div><b data-n="10" data-d="2">0</b><span>CGPA in my final two semesters</span></div>
+</div>
+</div></section>
+
+<section class="band alt" id="work" aria-labelledby="work-h"><div class="wrap">
+<h2 id="work-h">Selected work</h2>
+<div class="proj">
+<article class="card">
+<h3>SentinelCore, an AI privacy and security gateway</h3>
+<p class="tags">Python, FastAPI, AES-256-GCM, JWT, spaCy, Docker, pytest</p>
+<svg viewBox="0 0 480 120" role="img" aria-label="Request flow: prompt, policy engine with PII redaction, encrypted memory and audit chain, then the model">
+<g fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--blue)"><path class="flow" d="M94 60H128"/><path class="flow" d="M232 52L266 30"/><path class="flow" d="M232 68L266 90"/><path class="flow" d="M370 30L404 52"/></g>
+<g font-family="Schibsted Grotesk" font-size="13" text-anchor="middle" style="fill:var(--ink)">
+<rect x="2" y="38" width="92" height="44" rx="4" style="fill:var(--bg);stroke:var(--rule)"/><text x="48" y="65">Prompt</text>
+<rect x="128" y="38" width="104" height="44" rx="4" style="fill:var(--blue)"/><text x="180" y="58" fill="#fff" style="fill:#fff">Policy engine</text><text x="180" y="74" font-size="11" style="fill:#dfe2ff">PII redaction</text>
+<rect x="266" y="8" width="104" height="44" rx="4" style="fill:var(--bg);stroke:var(--blue)"/><text x="318" y="35">Encrypted memory</text>
+<rect x="266" y="68" width="104" height="44" rx="4" style="fill:var(--yel)"/><text x="318" y="95" style="fill:#15171A">Audit chain</text>
+<rect x="404" y="38" width="74" height="44" rx="4" style="fill:var(--bg);stroke:var(--rule)"/><text x="441" y="65">Model</text></g>
+</svg>
+<ul>
+<li>Policy engine with per-policy TTL, keyword blocking and redaction of six PII types (spaCy NER and regex); prompts are redacted before logging.</li>
+<li>AES-256-GCM encrypted memory, key rotation that changes nothing if any step fails, and a GDPR "Forget me" API with SHA-256 deletion receipts.</li>
+<li>A hash-chained audit trail that names the first edited entry. You can try the same check below.</li>
+<li>75 automated tests, 22 of them security regressions for privilege escalation, broken access control, tampering and PII leaks.</li>
+</ul>
+<a class="go" href="https://github.com/FlashLeaf/sentinelcore-main">View SentinelCore on GitHub</a>
+</article>
+<article class="card">
+<h3>Automated financial fraud analysis engine</h3>
+<p class="tags">Python, FastAPI, pandas, NetworkX, vis.js, PostgreSQL, MinIO/S3, Docker</p>
+<svg viewBox="0 0 480 120" role="img" aria-label="Fund-flow graph: a victim account sends money through mule account layers to cash-out points">
+<g fill="none" stroke-width="1.5" style="stroke:var(--blue)"><path class="flow" d="M46 60L150 26"/><path class="flow" d="M46 60L150 94"/><path class="flow" d="M150 26L262 20"/><path class="flow" d="M150 26L262 64"/><path class="flow" d="M150 94L262 64"/><path class="flow" d="M150 94L262 104"/><path class="flow" d="M262 20L398 38"/><path class="flow" d="M262 64L398 38" stroke-width="3"/><path class="flow" d="M262 64L398 90" stroke-width="3"/><path class="flow" d="M262 104L398 90"/></g>
+<g font-family="Schibsted Grotesk" font-size="12" text-anchor="middle" style="fill:var(--dim)">
+<circle cx="46" cy="60" r="14" style="fill:var(--ink)"/><text x="46" y="92">Victim</text>
+<circle cx="150" cy="26" r="8" style="fill:var(--blue)"/><circle cx="150" cy="94" r="8" style="fill:var(--blue)"/>
+<circle cx="262" cy="20" r="7" style="fill:var(--blue)"/><circle cx="262" cy="64" r="12" style="fill:var(--yel)"/><circle cx="262" cy="104" r="7" style="fill:var(--blue)"/><text x="206" y="66">Mule layers</text>
+<circle cx="398" cy="38" r="11" style="fill:var(--red)"/><circle cx="398" cy="90" r="11" style="fill:var(--red)"/><text x="450" y="68">Cash-out</text></g>
+</svg>
+<ul>
+<li>Ingests statements from 25+ Indian bank export formats, validates them, and writes a police-grade DOCX investigation report with no manual steps.</li>
+<li>An interactive fund-flow graph with search, filters and highlighting, plus rule-based suspect risk scores for freezing orders.</li>
+<li>Used in active cybercrime investigations.</li>
+<li>FastAPI backend with JWT, bcrypt, investigator and admin roles, rate limiting, audit logging and pre-signed S3 storage.</li>
+</ul>
+<a class="go" href="https://github.com/FlashLeaf/fraud-analysis-engine">View the fraud engine on GitHub</a>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="demo" aria-labelledby="demo-h"><div class="wrap demo">
+<div>
+<h2 id="demo-h">Try to tamper with my record</h2>
+<p>This is my career written as a SentinelCore-style audit log. Each entry's SHA-256 hash covers the entry before it, so changing one breaks every link after it.</p>
+<p class="hint">Click any entry title and change it, or use the button. Then verify.</p>
+<div class="row" style="margin-top:22px">
+<button class="btn solid" id="verify" type="button">Verify chain</button>
+<button class="btn" id="tamper" type="button">Tamper for me</button>
+<button class="btn" id="restore" type="button">Restore</button>
+</div>
+</div>
+<div>
+<span class="status wait" id="status" role="status">Signing entries…</span>
+<ol class="chain" id="chain"></ol>
+</div>
+</div></section>
+
+<section class="band alt" id="experience" aria-labelledby="exp-h"><div class="wrap">
+<h2 id="exp-h">Experience</h2>
+<div class="tl" id="tl"><div class="fill" id="fill"></div><div id="jobs"></div></div>
+</div></section>
+
+<section class="band" id="skills" aria-labelledby="sk-h"><div class="wrap">
+<h2 id="sk-h">Skills</h2>
+<div class="skills" id="skl"></div>
+</div></section>
+
+<section class="band alt" aria-labelledby="cr-h"><div class="wrap">
+<h2 id="cr-h">Credentials</h2>
+<div class="creds">
+<div>
+<div class="award"><h3>Best Technology Used Award</h3><p>IKIGAI 2026 National Hackathon, August 2026. Grand finalist in the GenAI domain with an end-to-end return agent, built in 36 hours at Acropolis Institute, Indore.</p></div>
+<h3 style="margin-bottom:8px">Education</h3>
+<ul class="list"><li>B.Tech, Electronics and Computer Science Engineering<span>Shah &amp; Anchor Kutchhi Engineering College, Mumbai, 2022 to 2026. CGPA 9.00/10, final two semesters 10.00/10.</span></li></ul>
+</div>
+<div><h3 style="margin-bottom:8px">Certifications</h3><ul class="list" id="certs"></ul></div>
+</div>
+</div></section>
+
+<section class="band contact" id="contact" aria-labelledby="ct-h"><div class="wrap">
+<h2 id="ct-h">Let's talk security.</h2>
+<a class="mail" href="mailto:nayan.paleja@yahoo.com">nayan.paleja@yahoo.com</a>
+<div class="links">
+<button class="btn solid mag" type="button" id="copy">Copy email</button>
+<a class="btn mag" href="https://linkedin.com/in/nayan-paleja">LinkedIn</a>
+<a class="btn mag" href="https://github.com/FlashLeaf">GitHub</a>
+</div>
+</div></section>
+<footer><div class="wrap">© 2026 Nayan Paleja, Mumbai</div></footer>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* hero name decode */
+const nameEl=document.getElementById('name');
+const words=[...nameEl.querySelectorAll('span')];
+const HEX='0123456789abcdef';
+const letters=[];
+words.forEach(w=>{const t=w.textContent;w.innerHTML=[...t].map(c=>`<span class="ch" aria-hidden="true">${esc(c)}</span>`).join('');w.querySelectorAll('.ch').forEach((el,i)=>letters.push({el,c:t[i]}))});
+if(!RM){const start=performance.now(),dur=1300;
+ const tick=t=>{const p=Math.min(1,(t-start)/dur);letters.forEach((L,i)=>{const at=(i+1)/letters.length;if(p>=at){L.el.textContent=L.c;L.el.classList.remove('scr')}else{L.el.textContent=HEX[Math.random()*16|0];L.el.classList.add('scr')}});if(p<1)requestAnimationFrame(tick)};
+ requestAnimationFrame(tick)}
+
+/* network canvas */
+const cv=document.getElementById('net'),cx=cv.getContext('2d');let W=0,H=0,nodes=[],mouse={x:-999,y:-999},running=true;
+const col=()=>{const t=document.documentElement.dataset.theme;const dk=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;return dk?'#7C86FF':'#2F3CFF'};
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);const n=Math.round(Math.min(46,Math.max(18,W*H/22000)));nodes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*2+1.5}));draw()}
+function draw(){cx.clearRect(0,0,W,H);const c=col();cx.strokeStyle=c;cx.fillStyle=c;
+ for(let i=0;i<nodes.length;i++){const a=nodes[i];for(let j=i+1;j<nodes.length;j++){const b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<150){cx.globalAlpha=(1-d/150)*.22;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  const dm=Math.hypot(a.x-mouse.x,a.y-mouse.y);if(dm<200){cx.globalAlpha=(1-dm/200)*.7;cx.lineWidth=1.2;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mouse.x,mouse.y);cx.stroke()}
+  cx.globalAlpha=dm<200?.9:.35;cx.beginPath();cx.arc(a.x,a.y,a.r+(dm<200?1.5:0),0,7);cx.fill()}
+ cx.globalAlpha=1}
+function step(){if(!running)return;for(const n of nodes){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1}draw();requestAnimationFrame(step)}
+const hero=document.querySelector('.hero');
+hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;if(RM)draw()});
+hero.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999;if(RM)draw()});
+const netRO=new ResizeObserver(size);netRO.observe(cv);
+if(!RM){const heroIO=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!running){running=true;step()}else if(!v)running=false});heroIO.observe(hero);step()}
+
+/* scroll progress and timeline fill */
+const prog=document.getElementById('progress'),tl=document.getElementById('tl'),fill=document.getElementById('fill');
+function onScroll(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight;prog.style.transform=`scaleY(${max>0?h.scrollTop/max:0})`;
+ const r=tl.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.6-r.top)/r.height));fill.style.transform=`scaleY(${p})`}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* magnetic buttons */
+if(!RM&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+/* marquee */
+const vendors=["Cisco","HPE Aruba","Fortinet","Juniper","Sophos","Splunk","Zscaler","Palo Alto","Wazuh","SolarWinds","MITRE ATT&CK","Meraki"];
+document.getElementById('marq').innerHTML=[...vendors,...vendors].map((v,i)=>`<li${i>=vendors.length?' aria-hidden="true"':''}>${esc(v)}</li>`).join('');
+
+/* stat count-up */
+const fmt=(v,d)=>d?v.toFixed(d):Math.round(v).toLocaleString('en-IN');
+const statEls=[...document.querySelectorAll('#stats b')];
+const finish=el=>el.textContent=fmt(+el.dataset.n,+el.dataset.d||0)+(el.dataset.s||'');
+if(RM)statEls.forEach(finish);else{const sIO=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;sIO.disconnect();const t0=performance.now();const run=t=>{const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);statEls.forEach(el=>el.textContent=fmt(+el.dataset.n*e,+el.dataset.d||0)+(p===1?(el.dataset.s||''):''));if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)},{threshold:.4});sIO.observe(document.getElementById('stats'))}
+
+/* hash chain */
+const entries=[
+{when:"Nov 2022",what:"Started B.Tech in Electronics & Computer Science"},
+{when:"Jun 2025",what:"Cybersecurity intern, Maharashtra Cyber"},
+{when:"Jun 2025",what:"Malware forensics analyst intern, Deepcytes Labs UK"},
+{when:"May 2026",what:"Graduated with CGPA 9.00, final semesters 10.00"},
+{when:"Jun 2026",what:"Network engineer, Swan Solutions & Services"},
+{when:"Aug 2026",what:"Best Technology Used Award, IKIGAI 2026"}];
+const original=entries.map(e=>e.what),ol=document.getElementById('chain'),st=document.getElementById('status');
+const hasC=!!(window.crypto&&crypto.subtle);
+async function sha(s){if(!hasC)return null;const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let signed=[];const Z='0'.repeat(64),short=h=>h?h.slice(0,16)+'…':'unavailable';
+async function sign(){let prev=Z;signed=[];for(const e of entries){const h=await sha(JSON.stringify([e.when,e.what,prev]));signed.push({prev,h});prev=h}}
+function render(){ol.innerHTML=entries.map((e,i)=>`<li class="blk" data-i="${i}"><span class="n">#${i+1}</span><span class="when">${esc(e.when)}</span><span class="what" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Entry ${i+1}">${esc(e.what)}</span><span class="h">prev <i>${short(signed[i]?.prev)}</i> · hash <i>${short(signed[i]?.h)}</i></span><span class="flag">Edited after signing</span></li>`).join('')}
+const read=()=>ol.querySelectorAll('.blk').forEach(b=>entries[b.dataset.i].what=b.querySelector('.what').textContent.trim());
+const say=(t,c)=>{st.textContent=t;st.className='status'+(c?' '+c:'')};
+async function verify(){if(!hasC){say('This browser blocks hashing here','bad');return}
+ read();const bl=[...ol.querySelectorAll('.blk')];let bad=-1,prev=Z;
+ for(let i=0;i<entries.length;i++){const h=await sha(JSON.stringify([entries[i].when,entries[i].what,prev]));bl[i].classList.remove('checking');void bl[i].offsetWidth;bl[i].classList.add('checking');if(bad<0&&h!==signed[i].h)bad=i;prev=signed[i].h}
+ bl.forEach((b,i)=>{b.classList.toggle('bad',i===bad);b.classList.toggle('after',bad>=0&&i>bad)});
+ bad<0?say(`Chain verified: all ${entries.length} entries intact`):say(`Tampering found at entry #${bad+1}; ${entries.length-bad-1} later entries can't be trusted`,'bad')}
+document.getElementById('verify').addEventListener('click',verify);
+document.getElementById('tamper').addEventListener('click',()=>{read();entries[3].what='Graduated with CGPA 9.90, final semesters 10.00';render();verify()});
+document.getElementById('restore').addEventListener('click',()=>{original.forEach((w,i)=>entries[i].what=w);render();verify()});
+ol.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('what')){e.preventDefault();verify()}});
+ol.addEventListener('input',()=>say('Unverified changes: press Verify chain','wait'));
+render();sign().then(()=>{render();hasC?say(`Chain verified: all ${entries.length} entries intact`):say('This browser blocks hashing here','bad')});
+
+/* experience, skills, certs */
+const jobs=[
+{t:"Network Engineer",o:"Swan Solutions & Services Pvt Ltd",d:"Jun 2026 to present, Mumbai",p:[
+"Deployed HPE Aruba 6000, 8100 and 9600 switches across 30+ branches of a major private insurer, with ClearPass NAC, VLANs, DHCP validation and post-deployment testing.",
+"Led a two-site migration for a manufacturer: rebuilt the VLAN topology, set AAA/RADIUS on every access switch, moved ISP links to a new FortiGate and built an inter-site VPN.",
+"Implemented SolarWinds monitoring at an industrial site and an ITSM integration for a media client, with KPI alerts, automated ticket closure and scheduled reports.",
+"Installed two HPE Aruba ClearPass N3000 appliances in an insurer's data centre, from rack and console setup to HTTPS GUI verification.",
+"Recovered a failed partial Cisco stack upgrade for a financial-services client and brought it to IOS XE 17.15.05.",
+"Worked with Juniper SRX300, EX4000 and Mist AP47; wrote a FortiGate HA failover SOP and attended a client firewall audit."]},
+{t:"Cybersecurity Intern",o:"Maharashtra Cyber, Government of Maharashtra",d:"Jun 2025 to May 2026, Mumbai",p:[
+"Analysed 50,000+ security events and transaction records in Splunk to expose fraud patterns and mule-account networks, written up for law enforcement.",
+"Ran OSINT and dark web intelligence for live cybercrime cases under chain-of-custody rules, and performed Autopsy forensics.",
+"Presented at the Cybersecurity Awareness Month inauguration at Maharashtra Police Headquarters before the Chief Minister and DGP."]},
+{t:"Malware Forensics Analyst Intern",o:"Deepcytes Labs UK",d:"Jun 2025 to Dec 2025, remote",p:[
+"Static and dynamic analysis of 50+ malware samples in isolated VMs, with FTK Imager acquisition, PE, registry and network artefact review.",
+"Mapped each sample to MITRE ATT&CK and wrote forensic reports on persistence, evasion, IoCs and remediation, reviewed by senior analysts."]}];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="side"><h3>${esc(j.t)}</h3><div class="org">${esc(j.o)}</div><div class="when">${esc(j.d)}</div></div><ul>${j.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+const skills=[["Enterprise networking","HPE Aruba, Cisco Catalyst, Juniper EX and SRX, Mist, Meraki, VLAN, AAA/RADIUS, OSPF, STP, DHCP, NAT, ZTP, Wireshark"],
+["Firewalls","Fortinet FortiGate HA and migration, Sophos XGS HA, Palo Alto (training), Wazuh, SolarWinds"],
+["SIEM and threat intel","Splunk, log correlation, anomaly detection, OSINT, dark web intelligence, incident response, Microsoft Sentinel (labs)"],
+["Malware and forensics","FTK Imager, Autopsy, static and dynamic analysis, reverse engineering, IoCs, MITRE ATT&CK, CyberChef, PEStudio"],
+["Pen testing","Kali Linux, Nmap, Metasploit, VAPT, enumeration, Burp Suite (introductory), HackTheBox, TryHackMe"],
+["Security engineering","AES-256-GCM, JWT, PII redaction, zero trust, GDPR, Python, FastAPI, Docker, PostgreSQL, SQL"]];
+document.getElementById('skl').innerHTML=skills.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+const certs=[["Fortinet NSE 1, 2 and 3","Network security"],["Cisco Black Belt","Switching and Wireless stages 1 to 3, Meraki stage 1"],["Zscaler ZTCA","Zero trust"],["Cisco Cybersecurity, Python and C Essentials","Cisco Networking Academy"],["Deloitte Cyber Job Simulation","Forage"],["HackerRank SQL","Advanced and Intermediate"],["TryHackMe Jr Penetration Tester","In progress"]];
+document.getElementById('certs').innerHTML=certs.map(([a,b])=>`<li>${esc(a)}<span>${esc(b)}</span></li>`).join('');
+onScroll();
+
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('nayan.paleja@yahoo.com');cp.textContent='Copied'}catch(e){cp.textContent='Select the address above'}setTimeout(()=>cp.textContent='Copy email',2500)});
+}
+</script>
+</body>
+</html>
