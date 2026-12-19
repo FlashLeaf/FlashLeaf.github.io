@@ -128,6 +128,10 @@ ol.chain{list-style:none;margin:0;padding:0}
 .list{list-style:none;margin:0;padding:0}
 .list li{padding:14px 0;border-bottom:1px solid var(--rule);font-weight:700}
 .list li span{display:block;font-weight:400;color:var(--dim);font-size:15px}
+/* talks */
+.talks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.talks .big{font-size:clamp(20px,2.2vw,26px);line-height:1.4;margin-bottom:24px}
+@media(max-width:900px){.talks{grid-template-columns:minmax(0,1fr)}}
 /* contact */
 .contact h2{font-size:clamp(48px,9vw,128px);letter-spacing:-.05em;line-height:.9;margin-bottom:36px}
 .contact .mail{font-size:clamp(22px,3.4vw,40px);font-weight:700;letter-spacing:-.02em;text-decoration:none;border-bottom:3px solid var(--blue);overflow-wrap:anywhere}
@@ -143,7 +147,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <div id="progress" aria-hidden="true"></div>
 <nav aria-label="Sections"><div class="wrap">
 <b>Nayan Paleja</b>
-<a href="#work">Work</a><a href="#demo">Try it</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+<a href="#work">Work</a><a href="#demo">Try it</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#talks">Talks</a><a href="#contact">Contact</a>
 </div></nav>
 
 <header class="hero">
@@ -259,7 +263,19 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 </div>
 </div></section>
 
-<section class="band contact" id="contact" aria-labelledby="ct-h"><div class="wrap">
+<section class="band" id="talks" aria-labelledby="tk-h"><div class="wrap talks">
+<div>
+<h2 id="tk-h">Security awareness sessions</h2>
+<p class="big">I run cyber and security awareness sessions, and I'm open to giving more. If your team, college or organisation wants one, email me.</p>
+<a class="btn solid mag" href="mailto:nayan.paleja@yahoo.com?subject=Security%20awareness%20session">Ask about a session</a>
+</div>
+<ul class="list">
+<li>Cybersecurity Awareness Month inauguration<span>Presented at Maharashtra Police Headquarters, before the Chief Minister and DGP of Maharashtra.</span></li>
+<li>Cyber and security awareness sessions<span>Sessions I have run on cyber and security awareness.</span></li>
+</ul>
+</div></section>
+
+<section class="band contact" id="contact" aria-labelledby="ct-h" style="border-top:1px solid var(--rule)"><div class="wrap">
 <h2 id="ct-h">Let's talk security.</h2>
 <a class="mail" href="mailto:nayan.paleja@yahoo.com">nayan.paleja@yahoo.com</a>
 <div class="links">
@@ -373,7 +389,7 @@ const skills=[["Enterprise networking","HPE Aruba, Cisco Catalyst, Juniper EX an
 ["Pen testing","Kali Linux, Nmap, Metasploit, VAPT, enumeration, Burp Suite (introductory), HackTheBox, TryHackMe"],
 ["Security engineering","AES-256-GCM, JWT, PII redaction, zero trust, GDPR, Python, FastAPI, Docker, PostgreSQL, SQL"]];
 document.getElementById('skl').innerHTML=skills.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
-const certs=[["Fortinet NSE 1, 2 and 3","Network security"],["Cisco Black Belt","Switching and Wireless stages 1 to 3, Meraki stage 1"],["Zscaler ZTCA","Zero trust"],["Cisco Cybersecurity, Python and C Essentials","Cisco Networking Academy"],["Deloitte Cyber Job Simulation","Forage"],["HackerRank SQL","Advanced and Intermediate"],["TryHackMe Jr Penetration Tester","In progress"]];
+const certs=[["Fortinet NSE 1, 2 and 3","Network security"],["Cisco Black Belt","Switching, Wireless, Catalyst Center and Meraki, stages 1 to 3 of each"],["Cisco CCNA","In progress"],["Zscaler ZTCA","Zero trust"],["Cisco Cybersecurity, Python and C Essentials","Cisco Networking Academy"],["Deloitte Cyber Job Simulation","Forage"],["HackerRank SQL","Advanced and Intermediate"],["TryHackMe Jr Penetration Tester","In progress"]];
 document.getElementById('certs').innerHTML=certs.map(([a,b])=>`<li>${esc(a)}<span>${esc(b)}</span></li>`).join('');
 onScroll();
 
