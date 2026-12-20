@@ -27,4 +27,4 @@ This repository is public. Never add a phone number, salary or loan figures, GAT
 - Improve the existing design; don't rebuild it. Keep the hex name decode, the network canvas, the hash-chain demo and the reduced-motion handling.
 - Keep content in the HTML so it reads without JavaScript; scripts only add motion and the demo.
 - Make small commits, check the page at desktop and phone widths, and get Nayan's approval before pushing to `main`.
-- Keep the CV PDF in step with the page.
+- Keep the CV PDF in step with the page. When the PDF changes, rebuild the preview images: `pdftoppm -r 130 -jpeg -jpegopt quality=78,progressive=y Nayan_Paleja_CV.pdf cv/page`.

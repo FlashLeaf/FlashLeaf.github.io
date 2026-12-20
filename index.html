@@ -139,6 +139,9 @@ ol.chain{list-style:none;margin:0;padding:0}
 .contact .mail{font-size:clamp(22px,3.4vw,40px);font-weight:700;letter-spacing:-.02em;text-decoration:none;border-bottom:3px solid var(--blue);overflow-wrap:anywhere}
 .contact .mail:hover{color:var(--blue)}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
+#cvd{width:min(900px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}#cvd::backdrop{background:rgba(10,12,16,.6)}
+.cvbar{position:sticky;top:0;z-index:1;display:flex;gap:10px;align-items:center;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--rule)}.cvbar h2{margin:0 auto 0 0;font-size:20px;letter-spacing:0}
+.cvpages{display:grid;gap:16px;padding:16px}@media(max-width:600px){.cvpages{padding:8px;gap:8px}}.cvpages img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.18)}
 footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--dim);font-size:14px}
 @media(max-width:900px){.herogrid,.about,.proj,.demo,.creds{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.job{grid-template-columns:minmax(0,1fr)}.job .side{position:static}}
 @media(max-width:600px){.skills{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto;padding-top:96px}nav a{font-size:14px}.stats div:nth-child(odd){padding-right:12px}.stats div:nth-child(even){padding-left:12px}}
@@ -161,7 +164,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <p class="lead">Network engineer with a security core. I build and secure enterprise networks, and I investigate malware, fraud and tampering.</p>
 <div>
 <p class="meta"><span class="dot" aria-hidden="true"></span>Mumbai, India · open to network security, security engineering and cloud security roles</p>
-<div class="row"><a class="btn solid mag" href="#work">See my work</a><a class="btn mag" href="Nayan_Paleja_CV.pdf" download>Download CV</a></div>
+<div class="row"><a class="btn solid mag" href="#work">See my work</a><a class="btn mag cvprev" href="Nayan_Paleja_CV.pdf" target="_blank" rel="noopener">Preview CV</a><a class="btn mag" href="Nayan_Paleja_CV.pdf" download>Download CV</a></div>
 </div>
 </div>
 </div>
@@ -336,10 +339,13 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <button class="btn solid mag" type="button" id="copy">Copy email</button>
 <a class="btn mag" href="https://linkedin.com/in/nayan-paleja">LinkedIn</a>
 <a class="btn mag" href="https://github.com/FlashLeaf">GitHub</a>
+<a class="btn mag cvprev" href="Nayan_Paleja_CV.pdf" target="_blank" rel="noopener">Preview CV</a>
 <a class="btn mag" href="Nayan_Paleja_CV.pdf" download>Download CV (PDF)</a>
 </div>
 </div></section>
 </main>
+<dialog id="cvd" aria-labelledby="cvd-h"><div class="cvbar"><h2 id="cvd-h">CV</h2><a class="btn solid" href="Nayan_Paleja_CV.pdf" download>Download PDF</a><button class="btn" type="button" id="cvx" autofocus>Close</button></div>
+<div class="cvpages"><img src="cv/page-1.jpg" width="1105" height="1430" loading="lazy" alt="Page 1 of Nayan Paleja's CV: summary, technical skills and experience"><img src="cv/page-2.jpg" width="1105" height="1430" loading="lazy" alt="Page 2 of Nayan Paleja's CV: internships, projects, achievements, education and certifications"></div></dialog>
 <footer><div class="wrap">© 2026 Nayan Paleja, Mumbai</div></footer>
 
 <script>
@@ -429,6 +435,11 @@ onScroll();
 const cp=document.getElementById('copy');
 cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('nayan.paleja@yahoo.com');cp.textContent='Copied'}catch(e){cp.textContent='Select the address above'}setTimeout(()=>cp.textContent='Copy email',2500)});
 }
+const cvd=document.getElementById('cvd');
+if(cvd&&cvd.showModal){document.querySelectorAll('.cvprev').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();cvd.showModal();document.documentElement.style.overflow='hidden'}));
+ cvd.addEventListener('close',()=>{document.documentElement.style.overflow=''});
+ document.getElementById('cvx').addEventListener('click',()=>cvd.close());
+ cvd.addEventListener('click',e=>{if(e.target===cvd)cvd.close()})}
 </script>
 </body>
 </html>
