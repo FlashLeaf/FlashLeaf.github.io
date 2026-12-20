@@ -23,6 +23,7 @@ html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:4px}.skip:focus{top:12px}
 h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-weight:800;letter-spacing:-.03em}
 h2{font-size:clamp(34px,5vw,52px);margin-bottom:36px}
 h3{font-size:24px;letter-spacing:-.02em;line-height:1.2}
@@ -92,7 +93,7 @@ ol.chain{list-style:none;margin:0;padding:0}
 .blk+.blk::before{content:"";position:absolute;left:30px;top:-19px;height:18px;border-left:2px solid #1fa463}
 .blk .n{font:500 14px "IBM Plex Mono";color:var(--dim);grid-row:span 3;padding-top:2px}
 .blk .when{font-size:14px;color:var(--dim)}
-.blk .what{font-weight:700;outline:none;border-radius:3px;cursor:text;padding:1px 4px;margin:-1px -4px}
+.blk .what{font-weight:700;border-radius:3px;cursor:text;padding:1px 4px;margin:-1px -4px}
 .blk .what:hover,.blk .what:focus{background:color-mix(in srgb,var(--blue) 10%,transparent)}
 .blk .h{font:400 12.5px/1.5 "IBM Plex Mono";color:var(--dim);overflow-wrap:anywhere}
 .blk.bad{border-left-color:var(--red)}.blk.bad .h i:last-child{color:var(--red);font-style:normal}
@@ -145,6 +146,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
 <nav aria-label="Sections"><div class="wrap">
 <b>Nayan Paleja</b>
@@ -164,6 +166,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 </div>
 </div>
 </header>
+<main id="main" tabindex="-1">
 
 <div class="marq" aria-label="Platforms I work with"><ul id="marq"></ul></div>
 
@@ -238,6 +241,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <div>
 <span class="status wait" id="status" role="status">Signing entries…</span>
 <ol class="chain" id="chain"></ol>
+<noscript><style>#status{display:none}</style><p class="hint">This demo needs JavaScript to hash the entries in your browser. Everything else on the page works without it.</p></noscript>
 </div>
 </div></section>
 
@@ -323,6 +327,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <a class="btn mag" href="Nayan_Paleja_CV.pdf" download>Download CV (PDF)</a>
 </div>
 </div></section>
+</main>
 <footer><div class="wrap">© 2026 Nayan Paleja, Mumbai</div></footer>
 
 <script>
