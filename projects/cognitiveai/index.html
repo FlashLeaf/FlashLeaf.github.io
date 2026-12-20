@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CognitiveAI walkthrough · Nayan Paleja</title>
+<meta name="description" content="A step-by-step walkthrough of CognitiveAI, the system behind an ETNCC 2026 paper: it combines short-term and long-term memory, uploaded PDFs and facial-emotion cues, ranks them, and builds one prompt before the model answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../walk.css">
+</head>
+<body>
+<a class="skip" href="#walk">Skip to the walkthrough</a>
+<nav aria-label="Site"><div class="wrap">
+<b>Nayan Paleja</b>
+<a href="../../#work">← All projects</a><a class="wide" href="../../#research">The paper</a>
+</div></nav>
+
+<header class="intro"><div class="wrap">
+<p class="tags">Project walkthrough · Python, FastAPI, Redis, Pinecone, Whisper, Coqui TTS, WebSockets</p>
+<h1>CognitiveAI</h1>
+<p class="lead">A conversational AI system built as a final-year team project, and the subject of a paper presented at ETNCC 2026. Before it answers, it gathers recent dialogue, long-term memory, passages from uploaded PDFs and the user's facial expression, ranks them, and builds one prompt. Follow one message through it, step by step.</p>
+<p><a href="../../#research">Read about the paper</a></p>
+</div></header>
+
+<main class="walk" id="walk"><div class="wrap">
+<figure class="fig">
+<div class="pan"><svg viewBox="0 0 960 420" role="img" aria-labelledby="dia-t">
+<title id="dia-t">CognitiveAI architecture: a message from the client passes the FastAPI gateway, and voice goes through speech to text. The request is classified, then four sources are fetched in parallel: the emotion cache, short-term memory, long-term memory and PDF passages. Uploaded PDFs are ingested into the PDF index. The MSCF ranking scores and selects the context, the prompt goes to the language model, and voice answers go through text to speech. The interaction is saved to short-term memory, and important items are promoted to long-term memory.</title>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--dim)"/></marker>
+<marker id="arOn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+</defs>
+<style>.ed{marker-end:url(#ar)}.ed.on{marker-end:url(#arOn)}</style>
+<path class="ed" id="e1" d="M150 90H188"/>
+<path class="ed" id="e2" d="M340 90H378"/>
+<path class="ed" id="e3" d="M530 90H568"/>
+<path class="ed" id="e4" d="M600 120C560 170 290 150 265 198"/>
+<path class="ed" id="e5" d="M620 120C600 165 470 160 455 198"/>
+<path class="ed" id="e6" d="M650 120V198"/>
+<path class="ed" id="e7" d="M700 120C720 165 810 160 820 198"/>
+<path class="ed" id="e8" d="M880 120V198"/>
+<path class="ed" id="e9" d="M300 60C300 18 860 18 860 58"/>
+<text class="elab ok" data-for="e9" x="580" y="30">PDF upload</text>
+<path class="ed" id="e10" d="M85 120V230H188"/>
+<text class="elab ok" data-for="e10" x="92" y="250">labels only</text>
+<path class="ed" id="e11" d="M265 260C265 340 320 350 378 350"/>
+<path class="ed" id="e12" d="M455 260V328"/>
+<path class="ed" id="e13" d="M610 260C610 300 520 300 505 328"/>
+<path class="ed" id="e14" d="M830 260C830 305 560 300 532 334"/>
+<path class="ed" id="e15" d="M530 370H568"/>
+<path class="ed" id="e16" d="M730 370H778"/>
+<path class="ed" id="e17" d="M650 400V412H360V245H378"/>
+<text class="elab ok" data-for="e17" x="470" y="405">save</text>
+<path class="ed" id="e18" d="M530 230H568"/>
+<text class="elab ok" data-for="e18" x="520" y="192">promote</text>
+<g class="nd" id="client"><rect x="20" y="60" width="130" height="60" rx="8"/><text x="85" y="83">Client</text><text class="sub" x="85" y="103">text, voice, camera</text></g>
+<g class="nd" id="gateway"><rect x="190" y="60" width="150" height="60" rx="8"/><text x="265" y="83">FastAPI gateway</text><text class="sub" x="265" y="103">JWT, bcrypt</text></g>
+<g class="nd" id="stt"><rect x="380" y="60" width="150" height="60" rx="8"/><text x="455" y="83">Speech to text</text><text class="sub" x="455" y="103">faster-Whisper</text></g>
+<g class="nd" id="classify"><rect x="570" y="60" width="160" height="60" rx="8"/><text x="650" y="83">Classify request</text><text class="sub" x="650" y="103">text or voice</text></g>
+<g class="nd" id="ingest"><rect x="780" y="60" width="160" height="60" rx="8"/><text x="860" y="83">PDF ingest</text><text class="sub" x="860" y="103">pdfplumber, Jina</text></g>
+<g class="nd" id="emo"><rect x="190" y="200" width="150" height="60" rx="8"/><text x="265" y="223">Emotion cache</text><text class="sub" x="265" y="243">Redis</text></g>
+<g class="nd" id="stm"><rect x="380" y="200" width="150" height="60" rx="8"/><text x="455" y="223">Short-term memory</text><text class="sub" x="455" y="243">Redis, 30 min</text></g>
+<g class="nd" id="ltm"><rect x="570" y="200" width="160" height="60" rx="8"/><text x="650" y="223">Long-term memory</text><text class="sub" x="650" y="243">Pinecone</text></g>
+<g class="nd" id="pdf"><rect x="780" y="200" width="160" height="60" rx="8"/><text x="860" y="223">PDF passages</text><text class="sub" x="860" y="243">Pinecone index</text></g>
+<g class="nd" id="fusion"><rect x="380" y="340" width="150" height="60" rx="8"/><text x="455" y="363">MSCF ranking</text><text class="sub" x="455" y="383">αR + βI + γT</text></g>
+<g class="nd" id="model"><rect x="570" y="340" width="160" height="60" rx="8"/><text x="650" y="363">Prompt + model</text><text class="sub" x="650" y="383">swappable LLM</text></g>
+<g class="nd" id="tts"><rect x="780" y="340" width="160" height="60" rx="8"/><text x="860" y="363">Text to speech</text><text class="sub" x="860" y="383">Coqui, voice only</text></g>
+</svg></div>
+<figcaption>Click a box to jump to the step that explains it.</figcaption>
+</figure>
+
+<div class="panel" aria-live="polite">
+<p class="count" id="count">9 steps</p>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<ol class="steps">
+<li id="step-1" data-on="client">
+<h2><span class="n">1.</span> The problem</h2>
+<dl>
+<dt>What happens</dt><dd>Most chat assistants see only the recent dialogue. They forget facts about the user, cannot use the user's documents, and ignore how the user seems to feel.</dd>
+<dt>Why it matters</dt><dd>CognitiveAI brings all four kinds of context together before every answer. It was built with therapeutic and personal-assistant use in mind.</dd>
+<dt>In the paper</dt><dd>Sections I and IV, introduction and system overview</dd>
+</dl>
+</li>
+<li id="step-2" data-on="client gateway stt e1 e2">
+<h2><span class="n">2.</span> Login, then text or voice</h2>
+<dl>
+<dt>What happens</dt><dd>Every request needs a JWT, and passwords are bcrypt hashes. Voice arrives over a WebSocket as 16 kHz audio, and faster-Whisper turns it into text.</dd>
+<dt>Why it matters</dt><dd>Stored messages are encrypted with a key for each user, and a master key protects those keys, so one user's data cannot be read with another's key.</dd>
+<dt>In the paper</dt><dd>Sections XI and XII, voice pipeline and security</dd>
+</dl>
+</li>
+<li id="step-3" data-on="classify emo stm ltm pdf e3 e4 e5 e6 e7">
+<h2><span class="n">3.</span> Four sources, fetched in parallel</h2>
+<dl>
+<dt>What happens</dt><dd>The request is classified, then four lookups run at the same time: the latest emotion label, recent dialogue in Redis, long-term memories in Pinecone and matching PDF passages.</dd>
+<dt>Why it matters</dt><dd>Running them in parallel keeps answers fast. Each user's data is kept apart by Redis key prefixes, Pinecone namespaces and database user IDs.</dd>
+<dt>In the paper</dt><dd>Sections IV-A and VII, operational flow and memory subsystems</dd>
+</dl>
+</li>
+<li id="step-4" data-on="gateway ingest pdf e9 e8">
+<h2><span class="n">4.</span> Uploaded documents</h2>
+<dl>
+<dt>What happens</dt><dd>An uploaded PDF is checked, its text is extracted with pdfplumber, split into chunks, embedded with Jina and stored in Pinecone.</dd>
+<dt>Why it matters</dt><dd>Each chunk keeps its page number, document title and upload time, so an answer can point back to where its information came from.</dd>
+<dt>In the paper</dt><dd>Section VII-C, document retrieval</dd>
+</dl>
+</li>
+<li id="step-5" data-on="client emo e10">
+<h2><span class="n">5.</span> The emotion cue</h2>
+<dl>
+<dt>What happens</dt><dd>In the browser, a face-analysis model picks one of seven basic emotions. Guesses below 60% confidence are dropped, and the label is cached in Redis.</dd>
+<dt>Why it matters</dt><dd>The video never leaves the user's device; only the label does. The model uses it to adjust its tone.</dd>
+<dt>In the paper</dt><dd>Section VIII, emotion cue integration</dd>
+</dl>
+</li>
+<li id="step-6" data-on="emo stm ltm pdf fusion e11 e12 e13 e14">
+<h2><span class="n">6.</span> Ranking the context</h2>
+<dl>
+<dt>What happens</dt><dd>Each candidate item gets a score: F = 0.5 × relevance + 0.3 × importance + 0.2 × recency. In short-term memory, older items count for less. The best items are kept until the prompt is full.</dd>
+<dt>Why it matters</dt><dd>Ranking replaces pasting everything in, so the prompt holds what matters most. This context orchestration is the part I contributed to.</dd>
+<dt>In the paper</dt><dd>Section V, Multi-Source Context Fusion</dd>
+</dl>
+</li>
+<li id="step-7" data-on="fusion model tts e15 e16">
+<h2><span class="n">7.</span> The prompt and the answer</h2>
+<dl>
+<dt>What happens</dt><dd>The chosen context becomes a structured prompt for the language model. For voice, the answer is kept to two or three sentences and spoken with Coqui TTS.</dd>
+<dt>Why it matters</dt><dd>The model can be swapped. The team also fine-tuned therapy-dialogue variants of Mistral, Qwen and Llama with QLoRA.</dd>
+<dt>In the paper</dt><dd>Sections IX and X, reasoning pipeline and fine-tuned models</dd>
+</dl>
+</li>
+<li id="step-8" data-on="model stm ltm e17 e18">
+<h2><span class="n">8.</span> Remembering</h2>
+<dl>
+<dt>What happens</dt><dd>The exchange is saved to short-term memory, which expires after 30 minutes. Items with importance above 0.7, or that look like facts, preferences, goals or highlights, are promoted to long-term memory.</dd>
+<dt>Why it matters</dt><dd>The assistant remembers what matters across sessions without keeping every message forever.</dd>
+<dt>In the paper</dt><dd>Section VII-D, memory consolidation</dd>
+</dl>
+</li>
+<li id="step-9" data-on="client gateway stt classify ingest emo stm ltm pdf fusion model tts">
+<h2><span class="n">9.</span> Results and limits</h2>
+<dl>
+<dt>Reported</dt><dd>Text answers take about 1.2 to 1.8 seconds at the median and voice answers 3 to 5 seconds, with context kept across sessions over 95% of the time. These are the team's own benchmarks.</dd>
+<dt>Limits</dt><dd>There was no ablation study and no user study. It is English only, voice-tone emotion is not built, it depends on outside model and embedding APIs, and SQLite limits concurrent writes.</dd>
+<dt>In the paper</dt><dd>Sections XIII to XVI, evaluation, discussion and limitations</dd>
+</dl>
+</li>
+</ol>
+<div class="ctl"><button class="btn" type="button" id="prev">← Previous</button><button class="btn solid" type="button" id="next">Next →</button></div>
+<p class="hint">You can also use the ← and → keys.</p>
+</div>
+</div></main>
+
+<footer><div class="wrap">© 2026 Nayan Paleja, Mumbai · <a href="../../">Back to the portfolio</a></div></footer>
+<script src="../walk.js"></script>
+</body>
+</html>

@@ -36,7 +36,7 @@ nav a:hover{color:var(--ink)}
 .nd text.sub{font:500 11.5px "IBM Plex Mono",monospace;fill:var(--dim)}
 .ed{fill:none;stroke:var(--dim);stroke-width:1.6;transition:stroke .3s,opacity .3s}
 .ed.bad{stroke:var(--red);stroke-dasharray:5 5}
-.elab{font:500 11px "IBM Plex Mono",monospace;fill:var(--red)}
+.elab{font:500 11px "IBM Plex Mono",monospace;fill:var(--red)}.elab.ok{fill:var(--blue)}
 /* only once JS runs: dim everything that is not part of the current step */
 .js .nd,.js .ed,.js .elab{opacity:.28;transition:opacity .35s}
 .js .nd.on,.js .ed.on,.js .elab.on{opacity:1}
