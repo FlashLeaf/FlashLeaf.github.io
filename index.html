@@ -208,7 +208,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 </article>
 <article class="card">
 <h3>Automated financial fraud analysis engine</h3>
-<p class="tags">Python, pandas, NetworkX, pyvis (vis.js), python-docx</p>
+<p class="tags">Python, FastAPI, pandas, NetworkX, vis.js, PostgreSQL, MinIO/S3, Docker</p>
 <svg viewBox="0 0 480 120" role="img" aria-label="Fund-flow graph: a victim account sends money through mule account layers to cash-out points">
 <g fill="none" stroke-width="1.5" style="stroke:var(--blue)"><path class="flow" d="M46 60L150 26"/><path class="flow" d="M46 60L150 94"/><path class="flow" d="M150 26L262 20"/><path class="flow" d="M150 26L262 64"/><path class="flow" d="M150 94L262 64"/><path class="flow" d="M150 94L262 104"/><path class="flow" d="M262 20L398 38"/><path class="flow" d="M262 64L398 38" stroke-width="3"/><path class="flow" d="M262 64L398 90" stroke-width="3"/><path class="flow" d="M262 104L398 90"/></g>
 <g font-family="Schibsted Grotesk" font-size="12" text-anchor="middle" style="fill:var(--dim)">
@@ -221,8 +221,9 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <li>Loads bank statement exports in CSV or Excel, maps inconsistent column names to one schema, validates and classifies transactions, and traces layered fund flow.</li>
 <li>An interactive fund-flow graph, plus rule-based risk scores that rank suspect accounts by withdrawal behaviour and layer depth.</li>
 <li>Writes a Word investigation report with leads and recommended next steps. The repository ships only fictional sample data.</li>
+<li>A FastAPI backend with JWT login, bcrypt, investigator and admin roles, rate limiting, audit logging and pre-signed S3 links, run with PostgreSQL and MinIO in Docker Compose.</li>
 </ul>
-<a class="go" href="https://github.com/FlashLeaf/fraud-analysis-engine">View the fraud engine on GitHub</a>
+<a class="go" href="https://github.com/FlashLeaf/fraud-analysis-engine-main">View the fraud engine on GitHub</a>
 </article>
 </div>
 </div></section>
