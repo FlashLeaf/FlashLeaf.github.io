@@ -98,7 +98,7 @@ ol.chain{list-style:none;margin:0;padding:0}
 .blk.bad{border-left-color:var(--red)}.blk.bad .h i:last-child{color:var(--red);font-style:normal}
 .blk.bad .flag{display:block}
 .blk .flag{display:none;grid-column:2;font-size:13px;font-weight:700;color:var(--red)}
-.blk.after{border-left-color:var(--yel)}
+.blk.after{border-left-color:var(--yel)}.blk.after .flag{display:block;color:var(--dim)}
 .blk.bad::before,.blk.after::before{border-color:var(--red)}
 .blk i{font-style:normal}
 .blk.checking{animation:scan .45s ease}
@@ -393,11 +393,14 @@ async function sign(){let prev=Z;signed=[];for(const e of entries){const h=await
 function render(){ol.innerHTML=entries.map((e,i)=>`<li class="blk" data-i="${i}"><span class="n">#${i+1}</span><span class="when">${esc(e.when)}</span><span class="what" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Entry ${i+1}">${esc(e.what)}</span><span class="h">prev <i>${short(signed[i]?.prev)}</i> · hash <i>${short(signed[i]?.h)}</i></span><span class="flag">Edited after signing</span></li>`).join('')}
 const read=()=>ol.querySelectorAll('.blk').forEach(b=>entries[b.dataset.i].what=b.querySelector('.what').textContent.trim());
 const say=(t,c)=>{st.textContent=t;st.className='status'+(c?' '+c:'')};
+let run=0;
 async function verify(){if(!hasC){say('This browser blocks hashing here','bad');return}
- read();const bl=[...ol.querySelectorAll('.blk')];let bad=-1,prev=Z;
- for(let i=0;i<entries.length;i++){const h=await sha(JSON.stringify([entries[i].when,entries[i].what,prev]));bl[i].classList.remove('checking');void bl[i].offsetWidth;bl[i].classList.add('checking');if(bad<0&&h!==signed[i].h)bad=i;prev=signed[i].h}
- bl.forEach((b,i)=>{b.classList.toggle('bad',i===bad);b.classList.toggle('after',bad>=0&&i>bad)});
- bad<0?say(`Chain verified: all ${entries.length} entries intact`):say(`Tampering found at entry #${bad+1}; ${entries.length-bad-1} later entries can't be trusted`,'bad')}
+ read();const me=++run,bl=[...ol.querySelectorAll('.blk')];let bad=-1,prev=Z;const got=[];
+ for(let i=0;i<entries.length;i++){const h=await sha(JSON.stringify([entries[i].when,entries[i].what,prev]));if(me!==run)return;got.push(h);bl[i].classList.remove('checking');void bl[i].offsetWidth;bl[i].classList.add('checking');if(bad<0&&h!==signed[i].h)bad=i;prev=h}
+ bl.forEach((b,i)=>{const ok=got[i]===signed[i].h;b.classList.toggle('bad',i===bad);b.classList.toggle('after',bad>=0&&i>bad);b.dataset.state=bad<0||i<bad?'ok':i===bad?'bad':'untrusted';
+  b.querySelector('.h').innerHTML=ok?`prev <i>${short(signed[i].prev)}</i> · hash <i>${short(signed[i].h)}</i>`:`signed <i>${short(signed[i].h)}</i> · now <i>${short(got[i])}</i>`;
+  b.querySelector('.flag').textContent=i===bad?'Edited after signing':'Untrusted: an earlier entry changed'});
+ bad<0?say(`Chain verified: all ${entries.length} entries intact`):say(`Tampering found at entry #${bad+1}; ${bad===entries.length-1?'it is the last entry':`${entries.length-bad-1} later ${entries.length-bad-1===1?'entry':'entries'} can't be trusted`}`,'bad')}
 document.getElementById('verify').addEventListener('click',verify);
 document.getElementById('tamper').addEventListener('click',()=>{read();entries[3].what='Graduated with CGPA 9.90, SGPA 10.00 in semesters 7 and 8';render();verify()});
 document.getElementById('restore').addEventListener('click',()=>{original.forEach((w,i)=>entries[i].what=w);render();verify()});
