@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentinelCore walkthrough · Nayan Paleja</title>
+<meta name="description" content="A step-by-step walkthrough of SentinelCore, an AI privacy and security gateway: login, policy checks, PII redaction, encrypted memory, a hash-chained audit trail and verified deletion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../walk.css">
+</head>
+<body>
+<a class="skip" href="#walk">Skip to the walkthrough</a>
+<nav aria-label="Site"><div class="wrap">
+<b>Nayan Paleja</b>
+<a href="../../#work">← All projects</a><a class="wide" href="https://github.com/FlashLeaf/sentinelcore-main">Code on GitHub</a>
+</div></nav>
+
+<header class="intro"><div class="wrap">
+<p class="tags">Project walkthrough · Python, FastAPI, AES-256-GCM, JWT, spaCy, Docker, pytest</p>
+<h1>SentinelCore</h1>
+<p class="lead">An AI privacy and security gateway. It sits between an app and a language model and applies access control, privacy rules, encryption and an audit trail to every request. Follow one request through it, step by step.</p>
+<p><a href="https://github.com/FlashLeaf/sentinelcore-main">See the code on GitHub</a></p>
+</div></header>
+
+<main class="walk" id="walk"><div class="wrap">
+<figure class="fig">
+<div class="pan"><svg viewBox="0 0 960 410" role="img" aria-labelledby="dia-t">
+<title id="dia-t">SentinelCore architecture: a request goes from the client through login, an input PII scan and the policy engine, takes context from encrypted memory, goes to the model, then output redaction, and is stored and written to the audit chain. Forget me deletes a user's memory and records a receipt in the audit chain.</title>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--dim)"/></marker>
+<marker id="arOn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="arBad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+</defs>
+<style>.ed{marker-end:url(#ar)}.ed.on{marker-end:url(#arOn)}.ed.bad{marker-end:url(#arBad)}</style>
+<path class="ed" id="e1" d="M150 90H188"/>
+<path class="ed" id="e2" d="M340 90H378"/>
+<path class="ed" id="e3" d="M530 90H568"/>
+<path class="ed" id="e4" d="M650 120V198"/>
+<path class="ed" id="e6" d="M730 90H860V198"/>
+<path class="ed" id="e5" d="M730 230H778"/>
+<path class="ed" id="e7" d="M860 260V328"/>
+<path class="ed" id="e8" d="M800 330C800 300 690 300 690 262"/>
+<path class="ed" id="e9" d="M780 360H532"/>
+<path class="ed bad" id="e10" d="M590 120C530 200 480 250 466 328"/>
+<text class="elab" data-for="e10" x="402" y="214">blocked: 403</text>
+<path class="ed" id="e11" d="M265 330C265 230 420 230 568 230"/>
+<path class="ed" id="e12" d="M340 360H378"/>
+<g class="nd" id="user"><rect x="20" y="60" width="130" height="60" rx="8"/><text x="85" y="83">Client</text><text class="sub" x="85" y="103">app or user</text></g>
+<g class="nd" id="auth"><rect x="190" y="60" width="150" height="60" rx="8"/><text x="265" y="83">Login + JWT</text><text class="sub" x="265" y="103">lockout, rate limit</text></g>
+<g class="nd" id="scan"><rect x="380" y="60" width="150" height="60" rx="8"/><text x="455" y="83">Input PII scan</text><text class="sub" x="455" y="103">spaCy + regex</text></g>
+<g class="nd" id="policy"><rect x="570" y="60" width="160" height="60" rx="8"/><text x="650" y="83">Policy engine</text><text class="sub" x="650" y="103">TTL, blocked words</text></g>
+<g class="nd" id="memory"><rect x="570" y="200" width="160" height="60" rx="8"/><text x="650" y="223">Encrypted memory</text><text class="sub" x="650" y="243">AES-256-GCM</text></g>
+<g class="nd" id="model"><rect x="780" y="200" width="160" height="60" rx="8"/><text x="860" y="223">Model</text><text class="sub" x="860" y="243">OpenAI, local, mock</text></g>
+<g class="nd" id="redact"><rect x="780" y="330" width="160" height="60" rx="8"/><text x="860" y="353">Output redaction</text><text class="sub" x="860" y="373">6 PII types</text></g>
+<g class="nd" id="audit"><rect x="380" y="330" width="150" height="60" rx="8"/><text x="455" y="353">Audit chain</text><text class="sub" x="455" y="373">SHA-256 linked</text></g>
+<g class="nd" id="forget"><rect x="190" y="330" width="150" height="60" rx="8"/><text x="265" y="353">Forget me</text><text class="sub" x="265" y="373">deletion receipt</text></g>
+</svg></div>
+<figcaption>Click a box to jump to the step that explains it.</figcaption>
+</figure>
+
+<div class="panel" aria-live="polite">
+<p class="count" id="count">9 steps</p>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<ol class="steps">
+<li id="step-1" data-on="user model">
+<h2><span class="n">1.</span> The problem</h2>
+<dl>
+<dt>What happens</dt><dd>Apps send personal data to AI models, keep the conversations indefinitely, and rarely keep a record that would show who saw what.</dd>
+<dt>Why it matters</dt><dd>SentinelCore sits between the app and the model. Every request passes the same checks, whatever model is behind it.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/sentinelcore-main/blob/main/backend/api/infer.py"><code>backend/api/infer.py</code></a>, the request pipeline</dd>
+</dl>
+</li>
+<li id="step-2" data-on="user auth e1">
+<h2><span class="n">2.</span> Login and access control</h2>
+<dl>
+<dt>What happens</dt><dd>Every request carries a signed JWT. Five failed logins within 15 minutes lock the account, and the model endpoint is limited to 10 requests a minute.</dd>
+<dt>Why it matters</dt><dd>Only admins reach admin routes such as key rotation and memory cleanup, and signing up can never create an admin.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/sentinelcore-main/blob/main/backend/auth/security.py"><code>backend/auth/security.py</code></a>, <a href="https://github.com/FlashLeaf/sentinelcore-main/blob/main/backend/auth/lockout.py"><code>lockout.py</code></a></dd>
+</dl>
+</li>
+<li id="step-3" data-on="auth scan policy audit e2 e3 e10">
+<h2><span class="n">3.</span> Input checks and policy</h2>
+<dl>
+<dt>What happens</dt><dd>The prompt is scanned for personal data, then checked against its policy: the policy must exist, and a blocked keyword stops the request.</dd>
+<dt>Why it matters</dt><dd>A blocked prompt never reaches the model. The refusal is still logged, with the prompt already redacted.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/sentinelcore-main/blob/main/backend/policy/engine.py"><code>backend/policy/engine.py</code></a>, <a href="https://github.com/FlashLeaf/sentinelcore-main/blob/main/backend/filter/pii_detector.py"><code>filter/pii_detector.py</code></a></dd>
+</dl>
+</li>
+<li id="step-4" data-on="policy memory e4">
+<h2><span class="n">4.</span> Encrypted memory as context</h2>
+<dl>
+<dt>What happens</dt><dd>This user's earlier conversations, and only this user's, are decrypted with AES-256-GCM and passed along as context. Memories past their policy's time-to-live are deleted rather than returned.</dd>
+<dt>Why it matters</dt><dd>Stored data is unreadable without the key, and each policy decides how long memory may live.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/sentinelcore-main/blob/main/backend/memory/crypto.py"><code>backend/memory/crypto.py</code></a>, <a href="https://github.com/FlashLeaf/sentinelcore-main/blob/main/backend/memory/store.py"><code>store.py</code></a></dd>
+</dl>
+</li>
+<li id="step-5" data-on="policy memory model e5 e6">
+<h2><span class="n">5.</span> The model</h2>
+<dl>
+<dt>What happens</dt><dd>The prompt and its context go to a pluggable model: OpenAI, a local model, or a mock that the tests use.</dd>
+<dt>Why it matters</dt><dd>The security controls wrap the model instead of living inside it, so they still apply when the model changes.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/sentinelcore-main/blob/main/backend/llm/service.py"><code>backend/llm/service.py</code></a></dd>
+</dl>
+</li>
+<li id="step-6" data-on="model redact e7">
+<h2><span class="n">6.</span> Output redaction</h2>
+<dl>
+<dt>What happens</dt><dd>The answer is checked again. Names, emails, phone numbers, US social security numbers, card numbers and IP addresses are replaced with placeholders such as <code>[EMAIL]</code>, following the policy's rules.</dd>
+<dt>Why it matters</dt><dd>Personal data that the model repeats or invents does not reach the user or the stored memory.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/sentinelcore-main/blob/main/backend/filter/pii_detector.py"><code>backend/filter/pii_detector.py</code></a></dd>
+</dl>
+</li>
+<li id="step-7" data-on="redact memory audit e8 e9">
+<h2><span class="n">7.</span> Store and audit</h2>
+<dl>
+<dt>What happens</dt><dd>The exchange is stored, encrypted, with its policy's time-to-live, and an audit entry is written. Each entry's SHA-256 hash covers the entry before it.</dd>
+<dt>Why it matters</dt><dd>Editing any past entry breaks the chain from that point, and verification names the first edited entry. <a href="../../#demo">Try the same check on the home page.</a></dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/sentinelcore-main/blob/main/backend/audit_chain.py"><code>backend/audit_chain.py</code></a></dd>
+</dl>
+</li>
+<li id="step-8" data-on="forget memory audit e11 e12">
+<h2><span class="n">8.</span> Forget me and key rotation</h2>
+<dl>
+<dt>What happens</dt><dd>On request, all of a user's memory is deleted and a SHA-256 deletion receipt is recorded in the audit chain. Admins can rotate the encryption key, and if any step fails nothing changes.</dd>
+<dt>Why it matters</dt><dd>Deletion can be proven afterwards, and a failed key rotation cannot leave data that no key can read.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/sentinelcore-main/blob/main/backend/api/memory.py"><code>backend/api/memory.py</code></a>, <a href="https://github.com/FlashLeaf/sentinelcore-main/blob/main/backend/api/crypto.py"><code>api/crypto.py</code></a></dd>
+</dl>
+</li>
+<li id="step-9" data-on="user auth scan policy memory model redact audit forget">
+<h2><span class="n">9.</span> Proof and limits</h2>
+<dl>
+<dt>Tested</dt><dd>176 automated tests pass on the main branch. 34 of them are security tests: privilege escalation, broken access control, key rotation, audit tampering, PII leaks and forged tokens.</dd>
+<dt>Limits</dt><dd>Trusted-execution attestation is simulated by default. The phone and ID patterns are US formats. Keyword blocking matches words, not meaning.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/sentinelcore-main/blob/main/tests/test_security.py"><code>tests/test_security.py</code></a></dd>
+</dl>
+</li>
+</ol>
+<div class="ctl"><button class="btn" type="button" id="prev">← Previous</button><button class="btn solid" type="button" id="next">Next →</button></div>
+<p class="hint">You can also use the ← and → keys.</p>
+</div>
+</div></main>
+
+<footer><div class="wrap">© 2026 Nayan Paleja, Mumbai · <a href="../../">Back to the portfolio</a></div></footer>
+<script src="../walk.js"></script>
+</body>
+</html>
