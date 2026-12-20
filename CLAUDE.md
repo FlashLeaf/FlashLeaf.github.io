@@ -15,6 +15,8 @@ Nayan Paleja's public portfolio, served by GitHub Pages from `main` at https://f
 - Keep the distinction the Skills section makes: at work, internships, projects, labs and training.
 - Verified figures: CGPA 9.00 overall, SGPA 10.00 in semesters 7 and 8. Fortinet NSE 1 to 3 completed. Cisco Black Belt Switching, Wireless, Catalyst Center and Meraki, stages 1 to 3 of each. CCNA in progress.
 - SentinelCore's test count comes from running its suite on the main branch of FlashLeaf/sentinelcore-main. Re-run it before changing the number (176 passing, 34 in test_security.py, at commit f25c0ed).
+- The fraud engine card links FlashLeaf/fraud-analysis-engine-main, which holds the FastAPI backend. Don't claim it was used in real investigations, a bank-format count, police-grade output or a test count without evidence; its suite did not pass cleanly at commit 798ccfa.
+- Swan work was team work: say what Nayan did within it (part of the team, worked on, helped) unless he confirms he led or did it alone.
 
 ## Privacy
 
