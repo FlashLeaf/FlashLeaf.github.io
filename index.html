@@ -121,6 +121,7 @@ ol.chain{list-style:none;margin:0;padding:0}
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}
 .skills h3{font-size:18px;margin-bottom:10px}
 .skills p{color:var(--dim);font-size:16px}
+.skills .from{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);margin:0 0 8px}
 .creds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
 .award{background:var(--yel);color:#15171A;padding:28px;margin-bottom:36px}
 .award h3{margin-bottom:8px}
@@ -243,12 +244,38 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 
 <section class="band alt" id="experience" aria-labelledby="exp-h"><div class="wrap">
 <h2 id="exp-h">Experience</h2>
-<div class="tl" id="tl"><div class="fill" id="fill"></div><div id="jobs"></div></div>
+<div class="tl" id="tl"><div class="fill" id="fill"></div><div id="jobs">
+<div class="job"><div class="side"><h3>Network and Security Engineer</h3><div class="org">Swan Solutions &amp; Services Pvt Ltd</div><div class="when">Oct 2026 to present, Mumbai (trainee from Jun 2026)</div></div><ul>
+<li>Deployed HPE Aruba 6000, 8100 and 9600 switches across 30+ branches of a major private insurer, with ClearPass NAC, VLANs, DHCP validation and post-deployment testing.</li>
+<li>Led a two-site migration for a manufacturer: rebuilt the VLAN topology, set AAA/RADIUS on every access switch, moved ISP links to a new FortiGate and built an inter-site VPN.</li>
+<li>Implemented SolarWinds monitoring at an industrial site and an ITSM integration for a media client, with KPI alerts, automated ticket closure and scheduled reports.</li>
+<li>Installed two HPE Aruba ClearPass N3000 appliances in an insurer&#39;s data centre, from rack and console setup to HTTPS GUI verification.</li>
+<li>Recovered a failed partial Cisco stack upgrade for a financial-services client and brought it to IOS XE 17.15.05.</li>
+<li>Worked with Juniper SRX300, EX4000 and Mist AP47; wrote a FortiGate HA failover SOP and attended a client firewall audit.</li>
+</ul></div>
+<div class="job"><div class="side"><h3>Cybersecurity Intern</h3><div class="org">Maharashtra Cyber, Government of Maharashtra</div><div class="when">Jun 2025 to May 2026, Mumbai</div></div><ul>
+<li>Analysed 50,000+ security events and transaction records in Splunk to expose fraud patterns and mule-account networks, written up for law enforcement.</li>
+<li>Ran OSINT and dark web intelligence for live cybercrime cases under chain-of-custody rules, and performed Autopsy forensics.</li>
+<li>Presented at the Cybersecurity Awareness Month inauguration at Maharashtra Police Headquarters before the Chief Minister and DGP.</li>
+</ul></div>
+<div class="job"><div class="side"><h3>Malware Forensics Analyst Intern</h3><div class="org">Deepcytes Labs UK</div><div class="when">Jun 2025 to Dec 2025, remote</div></div><ul>
+<li>Static and dynamic analysis of 50+ malware samples in isolated VMs, with FTK Imager acquisition, PE, registry and network artefact review.</li>
+<li>Mapped each sample to MITRE ATT&amp;CK and wrote forensic reports on persistence, evasion, IoCs and remediation, reviewed by senior analysts.</li>
+</ul></div>
+</div></div>
 </div></section>
 
 <section class="band" id="skills" aria-labelledby="sk-h"><div class="wrap">
 <h2 id="sk-h">Skills</h2>
-<div class="skills" id="skl"></div>
+<div class="skills" id="skl">
+<div><h3>Enterprise networking</h3><p class="from">At work</p><p>HPE Aruba 6000, 8100 and 9600 (AOS-CX), Aruba wireless, Cisco Catalyst, Juniper EX4000, SRX300 and Mist, VLANs, trunking, LACP, LLDP/CDP, STP, OSPF, DHCP, NAT, ZTP</p></div>
+<div><h3>Network security</h3><p class="from">At work</p><p>Fortinet FortiGate HA and migration, Sophos XGS HA, Aruba ClearPass NAC, AAA/RADIUS, inter-site VPN, network segmentation</p></div>
+<div><h3>Monitoring</h3><p class="from">At work</p><p>SolarWinds deployment and ITSM integration, SNMP, Wireshark</p></div>
+<div><h3>Investigations and forensics</h3><p class="from">Internships</p><p>Splunk, log correlation, OSINT, dark web intelligence, FTK Imager, Autopsy, static and dynamic malware analysis, MITRE ATT&amp;CK</p></div>
+<div><h3>Security engineering</h3><p class="from">Projects</p><p>AES-256-GCM, JWT, role-based access control, PII redaction, hash-chained audit trails, security regression testing</p></div>
+<div><h3>Programming and automation</h3><p class="from">Projects</p><p>Python, FastAPI, Docker, PostgreSQL, SQL, pandas, NetworkX, Git</p></div>
+<div><h3>Labs and training</h3><p class="from">Learning</p><p>Palo Alto, ColorTokens Xshield, Wazuh, Microsoft Sentinel, Kali Linux, Nmap, Metasploit, Burp Suite (introductory), HackTheBox, TryHackMe</p></div>
+</div>
 </div></section>
 
 <section class="band alt" aria-labelledby="cr-h"><div class="wrap">
@@ -259,7 +286,19 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <h3 style="margin-bottom:8px">Education</h3>
 <ul class="list"><li>B.Tech, Electronics and Computer Science Engineering<span>Shah &amp; Anchor Kutchhi Engineering College, Mumbai, 2022 to 2026. CGPA 9.00/10 overall, SGPA 10.00/10 in semesters 7 and 8.</span></li></ul>
 </div>
-<div><h3 style="margin-bottom:8px">Certifications</h3><ul class="list" id="certs"></ul></div>
+<div><h3 style="margin-bottom:8px">Certifications</h3><ul class="list" id="certs">
+<li>Fortinet NSE 1, 2 and 3<span>Network security</span></li>
+<li>Cisco Black Belt<span>Switching, Wireless, Catalyst Center and Meraki, stages 1 to 3 of each</span></li>
+<li>Zscaler ZTCA<span>Zero trust</span></li>
+<li>Cisco Cybersecurity, Python and C Essentials<span>Cisco Networking Academy</span></li>
+<li>Deloitte Cyber Job Simulation<span>Forage</span></li>
+<li>HackerRank SQL<span>Advanced and Intermediate</span></li>
+</ul>
+<h3 style="margin:32px 0 8px">In progress</h3><ul class="list">
+<li>Cisco CCNA<span>In progress</span></li>
+<li>TryHackMe Jr Penetration Tester<span>In progress</span></li>
+<li>ColorTokens Xshield Deployment Engineer<span>Training</span></li>
+</ul></div>
 </div>
 </div></section>
 
@@ -366,32 +405,6 @@ ol.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contain
 ol.addEventListener('input',()=>say('Unverified changes: press Verify chain','wait'));
 render();sign().then(()=>{render();hasC?say(`Chain verified: all ${entries.length} entries intact`):say('This browser blocks hashing here','bad')});
 
-/* experience, skills, certs */
-const jobs=[
-{t:"Network and Security Engineer",o:"Swan Solutions & Services Pvt Ltd",d:"Oct 2026 to present, Mumbai (trainee from Jun 2026)",p:[
-"Deployed HPE Aruba 6000, 8100 and 9600 switches across 30+ branches of a major private insurer, with ClearPass NAC, VLANs, DHCP validation and post-deployment testing.",
-"Led a two-site migration for a manufacturer: rebuilt the VLAN topology, set AAA/RADIUS on every access switch, moved ISP links to a new FortiGate and built an inter-site VPN.",
-"Implemented SolarWinds monitoring at an industrial site and an ITSM integration for a media client, with KPI alerts, automated ticket closure and scheduled reports.",
-"Installed two HPE Aruba ClearPass N3000 appliances in an insurer's data centre, from rack and console setup to HTTPS GUI verification.",
-"Recovered a failed partial Cisco stack upgrade for a financial-services client and brought it to IOS XE 17.15.05.",
-"Worked with Juniper SRX300, EX4000 and Mist AP47; wrote a FortiGate HA failover SOP and attended a client firewall audit."]},
-{t:"Cybersecurity Intern",o:"Maharashtra Cyber, Government of Maharashtra",d:"Jun 2025 to May 2026, Mumbai",p:[
-"Analysed 50,000+ security events and transaction records in Splunk to expose fraud patterns and mule-account networks, written up for law enforcement.",
-"Ran OSINT and dark web intelligence for live cybercrime cases under chain-of-custody rules, and performed Autopsy forensics.",
-"Presented at the Cybersecurity Awareness Month inauguration at Maharashtra Police Headquarters before the Chief Minister and DGP."]},
-{t:"Malware Forensics Analyst Intern",o:"Deepcytes Labs UK",d:"Jun 2025 to Dec 2025, remote",p:[
-"Static and dynamic analysis of 50+ malware samples in isolated VMs, with FTK Imager acquisition, PE, registry and network artefact review.",
-"Mapped each sample to MITRE ATT&CK and wrote forensic reports on persistence, evasion, IoCs and remediation, reviewed by senior analysts."]}];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="side"><h3>${esc(j.t)}</h3><div class="org">${esc(j.o)}</div><div class="when">${esc(j.d)}</div></div><ul>${j.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-const skills=[["Enterprise networking","HPE Aruba, Cisco Catalyst, Juniper EX and SRX, Mist, Meraki, VLAN, AAA/RADIUS, OSPF, STP, DHCP, NAT, ZTP, Wireshark"],
-["Firewalls","Fortinet FortiGate HA and migration, Sophos XGS HA, Palo Alto (training), Wazuh, SolarWinds"],
-["SIEM and threat intel","Splunk, log correlation, anomaly detection, OSINT, dark web intelligence, incident response, Microsoft Sentinel (labs)"],
-["Malware and forensics","FTK Imager, Autopsy, static and dynamic analysis, reverse engineering, IoCs, MITRE ATT&CK, CyberChef, PEStudio"],
-["Pen testing","Kali Linux, Nmap, Metasploit, VAPT, enumeration, Burp Suite (introductory), HackTheBox, TryHackMe"],
-["Security engineering","AES-256-GCM, JWT, PII redaction, zero trust, GDPR, Python, FastAPI, Docker, PostgreSQL, SQL"]];
-document.getElementById('skl').innerHTML=skills.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
-const certs=[["Fortinet NSE 1, 2 and 3","Network security"],["Cisco Black Belt","Switching, Wireless, Catalyst Center and Meraki, stages 1 to 3 of each"],["Cisco CCNA","In progress"],["Zscaler ZTCA","Zero trust"],["Cisco Cybersecurity, Python and C Essentials","Cisco Networking Academy"],["Deloitte Cyber Job Simulation","Forage"],["HackerRank SQL","Advanced and Intermediate"],["TryHackMe Jr Penetration Tester","In progress"]];
-document.getElementById('certs').innerHTML=certs.map(([a,b])=>`<li>${esc(a)}<span>${esc(b)}</span></li>`).join('');
 onScroll();
 
 const cp=document.getElementById('copy');
