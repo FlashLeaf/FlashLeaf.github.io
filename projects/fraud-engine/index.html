@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud analysis engine walkthrough · Nayan Paleja</title>
+<meta name="description" content="A step-by-step walkthrough of a fraud fund-flow analysis engine: it maps and cleans bank statements, tags transactions, scores suspect and cash-out accounts, draws the money flow as a graph and writes a Word report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../walk.css">
+</head>
+<body>
+<a class="skip" href="#walk">Skip to the walkthrough</a>
+<nav aria-label="Site"><div class="wrap">
+<b>Nayan Paleja</b>
+<a href="../../#work">← All projects</a><a class="wide" href="https://github.com/FlashLeaf/fraud-analysis-engine-main">Code on GitHub</a>
+</div></nav>
+
+<header class="intro"><div class="wrap">
+<p class="tags">Project walkthrough · Python, FastAPI, pandas, NetworkX, vis.js, PostgreSQL, MinIO/S3, Docker</p>
+<h1>Fraud analysis engine</h1>
+<p class="lead">It takes the bank statements from a fraud case, where stolen money moves through layers of accounts, and turns them into a flow graph, a list of accounts to look at first and a Word report. Follow one uploaded statement through it, step by step.</p>
+<p><a href="https://github.com/FlashLeaf/fraud-analysis-engine-main">See the code on GitHub</a></p>
+</div></header>
+
+<main class="walk" id="walk"><div class="wrap">
+<figure class="fig">
+<div class="pan"><svg viewBox="0 0 960 410" role="img" aria-labelledby="dia-t">
+<title id="dia-t">Fraud analysis engine architecture: a statement is uploaded through the API, its columns are mapped, it is cleaned and validated, and each transaction is tagged. From the tagged data the engine builds layer totals and peak dates, suspect and cash-out lists, and a flow graph. These become a Word report and CSV files, which are stored in object storage and returned as expiring links. Every request is written to an audit log. A file that fails validation is rejected.</title>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--dim)"/></marker>
+<marker id="arOn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="arBad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+</defs>
+<style>.ed{marker-end:url(#ar)}.ed.on{marker-end:url(#arOn)}.ed.bad{marker-end:url(#arBad)}</style>
+<path class="ed" id="e1" d="M150 90H188"/>
+<path class="ed" id="e2" d="M340 90H378"/>
+<path class="ed" id="e3" d="M530 90H568"/>
+<path class="ed" id="e4" d="M650 120V198"/>
+<path class="ed" id="e5" d="M730 90H860V198"/>
+<path class="ed" id="e6" d="M600 120C580 165 480 160 462 198"/>
+<path class="ed" id="e7" d="M860 260V328"/>
+<path class="ed" id="e8" d="M700 260C700 320 740 345 778 348"/>
+<path class="ed" id="e9" d="M455 260V328"/>
+<path class="ed" id="e10" d="M780 378H532"/>
+<path class="ed" id="e11" d="M380 345C300 345 150 250 105 122"/>
+<text class="elab" data-for="e11" x="200" y="258">links, 15 min</text>
+<path class="ed" id="e12" d="M60 120V360H188"/>
+<path class="ed bad" id="e13" d="M440 60C420 18 140 18 112 58"/>
+<text class="elab" data-for="e13" x="276" y="50">rejected: 400</text>
+<g class="nd" id="api"><rect x="20" y="60" width="130" height="60" rx="8"/><text x="85" y="83">Upload API</text><text class="sub" x="85" y="103">FastAPI, JWT</text></g>
+<g class="nd" id="load"><rect x="190" y="60" width="150" height="60" rx="8"/><text x="265" y="83">Map columns</text><text class="sub" x="265" y="103">CSV, Excel sheets</text></g>
+<g class="nd" id="clean"><rect x="380" y="60" width="150" height="60" rx="8"/><text x="455" y="83">Clean + validate</text><text class="sub" x="455" y="103">amounts, dates</text></g>
+<g class="nd" id="tag"><rect x="570" y="60" width="160" height="60" rx="8"/><text x="650" y="83">Tag transactions</text><text class="sub" x="650" y="103">ATM, POS, AEPS…</text></g>
+<g class="nd" id="layers"><rect x="570" y="200" width="160" height="60" rx="8"/><text x="650" y="223">Layers + peak days</text><text class="sub" x="650" y="243">pandas</text></g>
+<g class="nd" id="suspects"><rect x="780" y="200" width="160" height="60" rx="8"/><text x="860" y="223">Suspects + cash-out</text><text class="sub" x="860" y="243">risk rules</text></g>
+<g class="nd" id="graph"><rect x="380" y="200" width="150" height="60" rx="8"/><text x="455" y="223">Flow graph</text><text class="sub" x="455" y="243">NetworkX, vis.js</text></g>
+<g class="nd" id="report"><rect x="780" y="330" width="160" height="60" rx="8"/><text x="860" y="353">Word report</text><text class="sub" x="860" y="373">+ CSV lists</text></g>
+<g class="nd" id="store"><rect x="380" y="330" width="150" height="60" rx="8"/><text x="455" y="353">Object storage</text><text class="sub" x="455" y="373">MinIO / S3</text></g>
+<g class="nd" id="audit"><rect x="190" y="330" width="150" height="60" rx="8"/><text x="265" y="353">Audit log</text><text class="sub" x="265" y="373">every request</text></g>
+</svg></div>
+<figcaption>Click a box to jump to the step that explains it.</figcaption>
+</figure>
+
+<div class="panel" aria-live="polite">
+<p class="count" id="count">9 steps</p>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<ol class="steps">
+<li id="step-1" data-on="api">
+<h2><span class="n">1.</span> The problem</h2>
+<dl>
+<dt>What happens</dt><dd>In an online fraud case, the stolen money is moved through several layers of accounts and then withdrawn. The statements come from different banks, each with its own column names.</dd>
+<dt>Why it matters</dt><dd>Tracing the layers by hand in spreadsheets is slow. The engine does the sorting and adding up, so the investigator can start from a ranked list.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/backend/services/analysis.py"><code>src/backend/services/analysis.py</code></a>, the whole pipeline</dd>
+</dl>
+</li>
+<li id="step-2" data-on="api load e1">
+<h2><span class="n">2.</span> Login and upload</h2>
+<dl>
+<dt>What happens</dt><dd>The investigator logs in and gets a token that lasts 15 minutes. Passwords are stored as bcrypt hashes. Only <code>.csv</code> and <code>.xlsx</code> files up to 10 MB are accepted.</dd>
+<dt>Why it matters</dt><dd>Login and upload are each limited to 5 requests a minute, which slows password guessing and stops one user from flooding the engine.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/backend/routers/analysis_router.py"><code>routers/analysis_router.py</code></a>, <a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/backend/auth.py"><code>auth.py</code></a></dd>
+</dl>
+</li>
+<li id="step-3" data-on="api load clean e2 e13">
+<h2><span class="n">3.</span> Map, clean and validate</h2>
+<dl>
+<dt>What happens</dt><dd>Column names are mapped to one standard set, so <em>Narration</em> becomes remarks and <em>Beneficiary IFSC</em> becomes the IFSC. Commas are stripped from amounts and dates are read day first. Each sheet of a workbook is tried on its own.</dd>
+<dt>Why it matters</dt><dd>A sheet that is not transaction data is skipped, and the log says why. If nothing valid is left, the upload is rejected instead of producing a wrong report.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/normalizer.py"><code>src/normalizer.py</code></a>, <a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/cleaner.py"><code>cleaner.py</code></a>, <a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/validator.py"><code>validator.py</code></a></dd>
+</dl>
+</li>
+<li id="step-4" data-on="clean tag e3">
+<h2><span class="n">4.</span> Tag each transaction</h2>
+<dl>
+<dt>What happens</dt><dd>The remarks are matched against keyword rules: ATM, cheque, POS, AEPS, refund, on hold, or other. Any amount under ₹500 is flagged as low value.</dd>
+<dt>Why it matters</dt><dd>The tags show where money left the banking system as cash. The rules are plain lists, so anyone can see why a transaction got its tag.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/classifier.py"><code>src/classifier.py</code></a></dd>
+</dl>
+</li>
+<li id="step-5" data-on="tag layers e4">
+<h2><span class="n">5.</span> Layers and peak days</h2>
+<dl>
+<dt>What happens</dt><dd>Totals and disputed amounts are added up per layer. The five days with the most money moved become leads, each with its top banks, IFSCs and ATM or POS counts.</dd>
+<dt>Why it matters</dt><dd>Each lead comes with a next step, such as asking for ATM logs and CCTV footage for that date when cash was withdrawn.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/analyzer.py"><code>src/analyzer.py</code></a>, <a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/reporter.py"><code>reporter.py</code></a></dd>
+</dl>
+</li>
+<li id="step-6" data-on="tag suspects e5">
+<h2><span class="n">6.</span> Suspect and cash-out accounts</h2>
+<dl>
+<dt>What happens</dt><dd>Withdrawals in the last three layers are grouped by account. Each account scores 2 points per withdrawal and 3 per low-value one. A cash-out account is marked high priority above ₹5 lakh or at 5 withdrawals.</dd>
+<dt>Why it matters</dt><dd>The scores are simple on purpose: an investigator can check any ranking by hand and explain it.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/suspects.py"><code>src/suspects.py</code></a>, <a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/cashout.py"><code>cashout.py</code></a></dd>
+</dl>
+</li>
+<li id="step-7" data-on="tag graph e6">
+<h2><span class="n">7.</span> The flow graph</h2>
+<dl>
+<dt>What happens</dt><dd>The disputed money becomes a directed graph with NetworkX. Accounts sit in columns by layer, sized by the money through them, and thicker lines carry more.</dd>
+<dt>Why it matters</dt><dd>It is one HTML file with vis.js built in, so it opens offline. You can search for an account, hide small amounts and show one layer at a time.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/Transaction_flow.py"><code>src/Transaction_flow.py</code></a></dd>
+</dl>
+</li>
+<li id="step-8" data-on="layers suspects graph report store audit api e7 e8 e9 e10 e11 e12">
+<h2><span class="n">8.</span> Report, storage and audit</h2>
+<dl>
+<dt>What happens</dt><dd>A Word report is written: a case snapshot, the layer table, peak days, cash-out accounts, repeated accounts and an action checklist. It goes to MinIO or S3 with the graph and two CSV lists.</dd>
+<dt>Why it matters</dt><dd>The files come back as links that expire after 15 minutes, and only the job's owner can renew them. Every request is logged, and only admins can read the log.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/exporter_word.py"><code>src/exporter_word.py</code></a>, <a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/backend/services/storage.py"><code>services/storage.py</code></a>, <a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/src/backend/middleware.py"><code>middleware.py</code></a></dd>
+</dl>
+</li>
+<li id="step-9" data-on="api load clean tag layers suspects graph report store audit">
+<h2><span class="n">9.</span> Data and limits</h2>
+<dl>
+<dt>Data</dt><dd>The sample statements in the repository are fictional, made by a generator script. No real case data is published.</dd>
+<dt>Limits</dt><dd>Tagging matches keywords, not meaning, and the scores are rules, not a trained model. Without a source-account column the graph links accounts in order within a layer, which is an approximation. The analysis runs inside the upload request.</dd>
+<dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/generate_mock.py"><code>generate_mock.py</code></a></dd>
+</dl>
+</li>
+</ol>
+<div class="ctl"><button class="btn" type="button" id="prev">← Previous</button><button class="btn solid" type="button" id="next">Next →</button></div>
+<p class="hint">You can also use the ← and → keys.</p>
+</div>
+</div></main>
+
+<footer><div class="wrap">© 2026 Nayan Paleja, Mumbai · <a href="../../">Back to the portfolio</a></div></footer>
+<script src="../walk.js"></script>
+</body>
+</html>
