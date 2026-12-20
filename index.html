@@ -80,7 +80,8 @@ nav a:hover{color:var(--ink)}
 .tags{color:var(--dim);font-size:14px;margin:10px 0 18px}
 .card ul{margin:0 0 22px;padding-left:20px}
 .card li{margin-bottom:9px}
-.card .go{margin-top:auto;font-weight:700;color:var(--blue);text-decoration:none}
+.card .gos{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 22px}
+.card .go{font-weight:700;color:var(--blue);text-decoration:none}
 .card .go:hover{text-decoration:underline;text-underline-offset:4px}
 /* chain demo */
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
@@ -207,7 +208,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <li>A hash-chained audit trail that names the first edited entry. You can try the same check below.</li>
 <li>176 automated tests, all passing, including 34 security tests for privilege escalation, broken access control, key rotation, audit tampering, PII leaks and forged tokens.</li>
 </ul>
-<a class="go" href="https://github.com/FlashLeaf/sentinelcore-main">View SentinelCore on GitHub</a>
+<p class="gos"><a class="go" href="projects/sentinelcore/">Walk through SentinelCore →</a><a class="go" href="https://github.com/FlashLeaf/sentinelcore-main">View SentinelCore on GitHub</a></p>
 </article>
 <article class="card">
 <h3>Automated financial fraud analysis engine</h3>
@@ -226,7 +227,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <li>Writes a Word investigation report with leads and recommended next steps. The repository ships only fictional sample data.</li>
 <li>A FastAPI backend with JWT login, bcrypt, investigator and admin roles, rate limiting, audit logging and pre-signed S3 links, run with PostgreSQL and MinIO in Docker Compose.</li>
 </ul>
-<a class="go" href="https://github.com/FlashLeaf/fraud-analysis-engine-main">View the fraud engine on GitHub</a>
+<p class="gos"><a class="go" href="projects/fraud-engine/">Walk through the fraud engine →</a><a class="go" href="https://github.com/FlashLeaf/fraud-analysis-engine-main">View the fraud engine on GitHub</a></p>
 </article>
 </div>
 </div></section>
@@ -313,6 +314,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <div>
 <h2 id="rs-h">Research and publication</h2>
 <p class="big">My final-year project became a conference paper on how a conversational AI system can combine several sources of context before it answers.</p>
+<p><a class="btn" href="projects/cognitiveai/">Walk through CognitiveAI →</a></p>
 </div>
 <ul class="list">
 <li>A Multi-Source Context Fusion Architecture for Conversational AI Systems: Engineering an Integrated Framework for Memory, Document Retrieval, and Emotion Cues<span>Presented at the 2026 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC), 4 to 6 August 2026. Co-authored with Shashwat Shukla, Deep Patil and Sahil Nerkar, guided by Nandkishor Narkhede.</span></li>
