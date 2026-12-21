@@ -15,7 +15,8 @@ Nayan Paleja's public portfolio, served by GitHub Pages from `main` at https://f
 - Keep the distinction the Skills section makes: at work, internships, projects, labs and training.
 - Verified figures: CGPA 9.00 overall, SGPA 10.00 in semesters 7 and 8. Fortinet NSE 1 to 3 completed. Cisco Black Belt Switching, Wireless, Catalyst Center and Meraki, stages 1 to 3 of each. CCNA in progress.
 - SentinelCore's test count comes from running its suite on the main branch of FlashLeaf/sentinelcore-main. Re-run it before changing the number (176 passing, 34 in test_security.py, at commit f25c0ed).
-- The fraud engine card links FlashLeaf/fraud-analysis-engine-main, which holds the FastAPI backend. Don't claim it was used in real investigations, a bank-format count or police-grade output. Its test count comes from running its suite on main (17 passing, API and security only, at commit 2b85a15); re-run it before changing the number.
+- The fraud engine card links FlashLeaf/fraud-analysis-engine-main, which holds the FastAPI backend. Nayan has confirmed it was used on real case data at Maharashtra Cyber, so the site may say "built from problems seen in casework and used on case data at Maharashtra Cyber". Never give case details, case figures, a bank-format count or "police-grade" claims, and always say the repository ships only fictional sample data. Don't add a speed figure (such as "10,000+ transactions in under 3 seconds") unless Nayan confirms he measured it. Its test count comes from running its suite on main (17 passing, API and security only, at commit 2b85a15); re-run it before changing the number.
+- Nayan's official title at Maharashtra Cyber was Cyber Security Analyst (Jun 2025 to May 2026).
 - Swan work was team work: say what Nayan did within it (part of the team, worked on, helped) unless he confirms he led or did it alone.
 
 ## Privacy

@@ -145,7 +145,7 @@
 <h2><span class="n">9.</span> Proof and limits</h2>
 <dl>
 <dt>Tested</dt><dd>17 automated tests pass on the main branch. They cover the API and security: login, roles, rate limits, audit logging, storage outages and who may renew a link. The analysis rules themselves are not yet tested.</dd>
-<dt>Data</dt><dd>The sample statements in the repository are fictional, made by a generator script. No real case data is published.</dd>
+<dt>Data</dt><dd>Built from problems seen in casework and used on case data at Maharashtra Cyber. No case data or case details are published: the sample statements in the repository are fictional, made by a generator script.</dd>
 <dt>Limits</dt><dd>Tagging matches keywords, not meaning, and the scores are rules, not a trained model. Without a source-account column the graph links accounts in order within a layer, which is an approximation. The analysis runs inside the upload request.</dd>
 <dt>In the code</dt><dd><a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/tree/main/tests"><code>tests/</code></a>, <a href="https://github.com/FlashLeaf/fraud-analysis-engine-main/blob/main/generate_mock.py"><code>generate_mock.py</code></a></dd>
 </dl>
