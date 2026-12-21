@@ -182,7 +182,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 </header>
 <main id="main" tabindex="-1">
 
-<div class="marq" aria-label="Platforms I work with"><ul id="marq"></ul></div>
+<div class="marq" aria-label="Vendors I use at work"><ul id="marq"><li>HPE Aruba</li><li>Cisco</li><li>Fortinet</li><li>Sophos</li><li>SolarWinds</li><li>Splunk</li></ul></div>
 
 <section class="band" aria-labelledby="about-h"><div class="wrap about">
 <div>
@@ -214,7 +214,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 </svg>
 <ul>
 <li>Policy engine with per-policy TTL, keyword blocking and redaction of six PII types (spaCy NER and regex); prompts are redacted before logging.</li>
-<li>AES-256-GCM encrypted memory, key rotation that changes nothing if any step fails, and a GDPR "Forget me" API with SHA-256 deletion receipts.</li>
+<li>AES-256-GCM encrypted memory, key rotation that changes nothing if any step fails, and a GDPR-style "Forget me" API with SHA-256 deletion receipts.</li>
 <li>A hash-chained audit trail that names the first edited entry. You can try the same check below.</li>
 <li>176 automated tests, all passing, including 34 security tests for privilege escalation, broken access control, key rotation, audit tampering, PII leaks and forged tokens.</li>
 </ul>
@@ -290,13 +290,13 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <section class="band" id="skills" aria-labelledby="sk-h"><div class="wrap">
 <h2 id="sk-h">Skills</h2>
 <div class="skills" id="skl">
-<div><h3>Enterprise networking</h3><p class="from">At work</p><p>HPE Aruba 6000, 8100 and 9600 (AOS-CX), Aruba wireless, Cisco Catalyst, Juniper EX4000, SRX300 and Mist, VLANs, trunking, LACP, LLDP/CDP, STP, OSPF, DHCP, NAT, ZTP</p></div>
-<div><h3>Network security</h3><p class="from">At work</p><p>Fortinet FortiGate HA and migration, Sophos XGS HA, Aruba ClearPass NAC, AAA/RADIUS, inter-site VPN, network segmentation</p></div>
+<div><h3>Enterprise networking</h3><p class="from">At work</p><p>HPE Aruba 6000, 8100 and 9600 (AOS-CX), Aruba wireless, Cisco Catalyst, VLANs, trunking, LACP, LLDP/CDP, STP, OSPF, DHCP, NAT, ZTP</p></div>
+<div><h3>Network security</h3><p class="from">At work</p><p>802.1X and MAB with Aruba ClearPass NAC, AAA/RADIUS, management-plane ACLs, VRF, Fortinet FortiGate migration, Sophos XGS HA, inter-site VPN, network segmentation</p></div>
 <div><h3>Monitoring</h3><p class="from">At work</p><p>SolarWinds deployment and ITSM integration, SNMP, Wireshark</p></div>
 <div><h3>Investigations and forensics</h3><p class="from">Internships</p><p>Splunk, log correlation, OSINT, dark web intelligence, FTK Imager, Autopsy, static and dynamic malware analysis, MITRE ATT&amp;CK</p></div>
 <div><h3>Security engineering</h3><p class="from">Projects</p><p>AES-256-GCM, JWT, role-based access control, PII redaction, hash-chained audit trails, security regression testing</p></div>
 <div><h3>Programming and automation</h3><p class="from">Projects</p><p>Python, FastAPI, Docker, PostgreSQL, SQL, pandas, NetworkX, Git</p></div>
-<div><h3>Labs and training</h3><p class="from">Learning</p><p>Palo Alto, ColorTokens Xshield, Wazuh, Microsoft Sentinel, Kali Linux, Nmap, Metasploit, Burp Suite (introductory), HackTheBox, TryHackMe</p></div>
+<div><h3>Labs and training</h3><p class="from">Learning</p><p>Juniper SRX300, EX4000 and Mist AP47 (internal lab and proof of concept), Palo Alto, ColorTokens Xshield, Wazuh, Microsoft Sentinel, Kali Linux, Nmap, Metasploit, Burp Suite (introductory), HackTheBox, TryHackMe</p></div>
 </div>
 </div></section>
 
@@ -404,8 +404,10 @@ addEventListener('scroll',onScroll,{passive:true});
 if(!RM&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
 
 /* marquee */
-const vendors=["Cisco","HPE Aruba","Fortinet","Juniper","Sophos","Splunk","Zscaler","Palo Alto","Wazuh","SolarWinds","MITRE ATT&CK","Meraki"];
-document.getElementById('marq').innerHTML=[...vendors,...vendors].map((v,i)=>`<li${i>=vendors.length?' aria-hidden="true"':''}>${esc(v)}</li>`).join('');
+/* repeat the vendor list so one copy is wider than the screen, then the slide loops seamlessly */
+const mq=document.getElementById('marq'),vendors=[...mq.children].map(l=>l.textContent);
+const set=[...vendors,...vendors,...vendors];
+mq.innerHTML=[...set,...set].map((v,i)=>`<li${i>=vendors.length?' aria-hidden="true"':''}>${esc(v)}</li>`).join('');
 
 /* stat count-up */
 const fmt=(v,d)=>d?v.toFixed(d):Math.round(v).toLocaleString('en-IN');
