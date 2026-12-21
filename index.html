@@ -172,7 +172,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <div class="wrap">
 <h1 class="name" id="name" aria-label="Nayan Paleja"><span>Nayan</span><span>Paleja</span></h1>
 <div class="herogrid">
-<p class="lead">Network engineer with a security core. I build and secure enterprise networks, and I investigate malware, fraud and tampering.</p>
+<p class="lead">Network and security engineer. I build and secure enterprise networks (switching, NAC and firewalls), with a forensics background.</p>
 <div>
 <p class="meta"><span class="dot" aria-hidden="true"></span>Mumbai, India · open to network security, security engineering and cloud security roles</p>
 <div class="row"><a class="btn solid mag" href="#work">See my work</a><a class="btn mag cvprev" href="Nayan_Paleja_CV.pdf" target="_blank" rel="noopener">CV</a></div>
@@ -187,13 +187,13 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <section class="band" aria-labelledby="about-h"><div class="wrap about">
 <div>
 <h2 id="about-h">About</h2>
-<p class="big">I work on network and firewall projects for banking, insurance, manufacturing and media clients, and I bring a forensics background to it: malware analysis for a UK lab, live cybercrime cases for the Government of Maharashtra, and SIEM work in Splunk.</p>
+<p class="big">I work on switching, NAC and firewall projects for banking, insurance, manufacturing and media clients, and I bring a forensics background to it: malware analysis for a UK lab, live cybercrime cases for the Government of Maharashtra, and SIEM work in Splunk.</p>
 </div>
 <div class="stats" id="stats">
-<div><b data-n="30" data-s="+">30+</b><span>insurance branches in an HPE Aruba rollout I worked on</span></div>
+<div><b data-n="35" data-s="+">35+</b><span>insurance branches in an HPE Aruba rollout I worked on</span></div>
+<div><b data-n="2">2</b><span>manufacturing sites in an 802.1X NAC rollout I worked on</span></div>
 <div><b data-n="50" data-s="+">50+</b><span>malware samples analysed and mapped to MITRE ATT&amp;CK</span></div>
 <div><b data-n="50000" data-s="+">50,000+</b><span>security and transaction events investigated in Splunk</span></div>
-<div><b data-n="10" data-d="2">10.00</b><span>SGPA in semesters 7 and 8 (CGPA 9.00 overall)</span></div>
 </div>
 </div></section>
 
@@ -265,12 +265,15 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <h2 id="exp-h">Experience</h2>
 <div class="tl" id="tl"><div class="fill" id="fill"></div><div id="jobs">
 <div class="job"><div class="side"><h3>Network and Security Engineer</h3><div class="org">Swan Solutions &amp; Services Pvt Ltd</div><div class="when">Oct 2026 to present, Mumbai (trainee from Jun 2026)</div></div><ul>
-<li>Part of the team that rolled out HPE Aruba 6000, 8100 and 9600 switches across 30+ branches of a major private insurer, working on ClearPass NAC, VLANs, DHCP validation and post-deployment testing.</li>
-<li>Worked on a two-site migration for a manufacturer: VLAN redesign, AAA/RADIUS on the access switches, moving ISP links to a new FortiGate, and an inter-site VPN.</li>
+<li>Part of the team that rolled out HPE Aruba 6000, 8100 and 9600 switches across 35+ branches of a major private insurer, working on ClearPass NAC, VLANs, DHCP validation and post-deployment testing, and giving remote support to field engineers with NAC testing at each site.</li>
+<li>Onsite network engineer for a two-site manufacturer (Sep to Dec 2026), working on 802.1X certificate-based NAC with AAA/RADIUS on the access switches, and MAB for printers, biometric and other devices that can't do 802.1X. Troubleshot RADIUS authentication and found there was no failover between the two RADIUS servers.</li>
+<li>Hardened switch management there: an ACL restricting management access to a dedicated SVI, a migration to a management VRF, and scripts to create, apply and roll back the ACLs.</li>
+<li>Worked on firmware upgrades across both sites' switches and a VLAN redesign that moved CCTV/NVR and EPABX voice traffic onto managed, segmented VLANs. Also worked on moving ISP links to a new FortiGate and an inter-site VPN, and kept the network topologies up to date.</li>
+<li>Worked on an access point cluster deployment (firmware, SSIDs and wireless security) and a site survey for access point placement in a 24-floor office.</li>
 <li>Took part in a SolarWinds monitoring engagement at an industrial site and an ITSM integration for a media client, covering KPI alerts, automated ticket closure and scheduled reports.</li>
 <li>Helped install two HPE Aruba ClearPass N3000 appliances in an insurer&#39;s data centre, from rack and console setup to HTTPS GUI verification.</li>
 <li>Helped recover a failed partial Cisco stack upgrade for a financial-services client and bring it to IOS XE 17.15.05.</li>
-<li>Worked with Juniper SRX300, EX4000 and Mist AP47; wrote a FortiGate HA failover SOP and attended a client firewall audit.</li>
+<li>Worked with Juniper SRX300, EX4000 and Mist AP47 in internal lab and proof-of-concept work. Wrote a Sophos firewall HA failover SOP (power loss and monitored-interface failure) and attended a client firewall audit.</li>
 </ul></div>
 <div class="job"><div class="side"><h3>Cybersecurity Intern</h3><div class="org">Maharashtra Cyber, Government of Maharashtra</div><div class="when">Jun 2025 to May 2026, Mumbai</div></div><ul>
 <li>Analysed 50,000+ security events and transaction records in Splunk to expose fraud patterns and mule-account networks, written up for law enforcement.</li>
