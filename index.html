@@ -46,7 +46,9 @@ p{margin:0 0 14px;max-width:66ch}
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:12px max(5vw,18px)}
 nav b{font-weight:800;margin-right:auto;letter-spacing:-.02em}
-nav a{text-decoration:none;color:var(--dim);font-size:15px;padding:8px 0}
+nav a{text-decoration:none;color:var(--dim);font-size:15px;padding:8px 0;white-space:nowrap}
+nav .nl{display:flex;gap:4px 24px;min-width:0}
+@media(max-width:760px){nav .wrap{flex-wrap:nowrap;gap:16px}nav b{flex:none}nav .nl{overflow-x:auto;gap:18px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}nav .nl::-webkit-scrollbar{display:none}}
 nav a:hover{color:var(--ink)}
 .btn{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 15px "Schibsted Grotesk",sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
 .btn.solid{background:var(--ink);color:var(--bg)}
@@ -93,6 +95,7 @@ nav a:hover{color:var(--ink)}
 .card .gos{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 22px}
 .card .go{font-weight:700;color:var(--blue);text-decoration:none}
 .card .go:hover{text-decoration:underline;text-underline-offset:4px}
+.card.wide{grid-column:1/-1}.card.wide svg{max-width:480px}
 /* chain demo */
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
 .status{display:inline-block;font-weight:700;font-size:15px;padding:8px 14px;border-radius:6px;background:color-mix(in srgb,#1fa463 14%,transparent);color:light-dark(#13723f,#5fd394);margin-bottom:20px}
@@ -164,7 +167,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <div id="progress" aria-hidden="true"></div>
 <nav aria-label="Sections"><div class="wrap">
 <b>Nayan Paleja</b>
-<a href="#work">Work</a><a href="#demo">Try it</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#talks">Talks</a><a href="#contact">Contact</a>
+<div class="nl"><a href="#work">Work</a><a href="#demo">Try it</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#contact">Contact</a></div>
 </div></nav>
 
 <header class="hero">
@@ -240,6 +243,23 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 </ul>
 <p class="gos"><a class="go" href="projects/fraud-engine/">Walk through the fraud engine →</a><a class="go" href="https://github.com/FlashLeaf/fraud-analysis-engine-main">View the fraud engine on GitHub</a></p>
 </article>
+<article class="card wide">
+<h3>Aruba zero-touch provisioning lab</h3>
+<p class="tags">HPE Aruba, Windows Server, DHCP, TFTP, ZTP</p>
+<svg viewBox="0 0 480 120" role="img" aria-label="Zero-touch provisioning: a new switch gets its settings from DHCP, then its firmware from TFTP, then upgrades itself">
+<g fill="none" stroke-width="1.5" style="stroke:var(--blue)"><path class="flow" d="M96 60H130"/><path class="flow" d="M222 60H256"/><path class="flow" d="M348 60H382"/></g>
+<g font-family="Schibsted Grotesk" font-size="13" text-anchor="middle" style="fill:var(--ink)">
+<rect x="2" y="38" width="94" height="44" rx="4" style="fill:var(--bg);stroke:var(--rule)"/><text x="49" y="65">New switch</text>
+<rect x="130" y="38" width="92" height="44" rx="4" style="fill:var(--blue)"/><text x="176" y="65" style="fill:#fff">DHCP</text>
+<rect x="256" y="38" width="92" height="44" rx="4" style="fill:var(--bg);stroke:var(--blue)"/><text x="302" y="65">TFTP</text>
+<rect x="382" y="38" width="96" height="44" rx="4" style="fill:var(--yel)"/><text x="430" y="58" style="fill:#15171A">Firmware</text><text x="430" y="74" font-size="11" style="fill:#15171A">upgraded</text></g>
+<text x="240" y="112" font-family="IBM Plex Mono" font-size="11" text-anchor="middle" style="fill:var(--dim)">both on one Windows Server VM</text>
+</svg>
+<ul>
+<li>A virtual DHCP and TFTP environment for zero-touch provisioning, built on a Windows Server VM.</li>
+<li>New HPE Aruba switches used it to upgrade their firmware automatically, without hands-on setup.</li>
+</ul>
+</article>
 </div>
 </div></section>
 
@@ -278,7 +298,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <div class="job"><div class="side"><h3>Cybersecurity Intern</h3><div class="org">Maharashtra Cyber, Government of Maharashtra</div><div class="when">Jun 2025 to May 2026, Mumbai</div></div><ul>
 <li>Analysed 50,000+ security events and transaction records in Splunk to expose fraud patterns and mule-account networks, written up for law enforcement.</li>
 <li>Ran OSINT and dark web intelligence for live cybercrime cases under chain-of-custody rules, and performed Autopsy forensics.</li>
-<li>Presented at the Cybersecurity Awareness Month inauguration at Maharashtra Police Headquarters before the Chief Minister and DGP.</li>
+<li>Presented at the Cybersecurity Awareness Month inauguration at Maharashtra Police Headquarters, before the Chief Minister and DGP of Maharashtra, and have run other cyber and security awareness sessions.</li>
 </ul></div>
 <div class="job"><div class="side"><h3>Malware Forensics Analyst Intern</h3><div class="org">Deepcytes Labs UK</div><div class="when">Jun 2025 to Dec 2025, remote</div></div><ul>
 <li>Static and dynamic analysis of 50+ malware samples in isolated VMs, with FTK Imager acquisition, PE, registry and network artefact review.</li>
@@ -334,17 +354,6 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 <li>A Multi-Source Context Fusion Architecture for Conversational AI Systems: Engineering an Integrated Framework for Memory, Document Retrieval, and Emotion Cues<span>Presented at the 2026 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC), 4 to 6 August 2026. Co-authored with Shashwat Shukla, Deep Patil and Sahil Nerkar, guided by Nandkishor Narkhede.</span></li>
 <li>CognitiveAI, the system behind the paper<span>Combines Redis short-term memory, Pinecone long-term memory, retrieval over uploaded PDFs and facial-expression cues, ranked by relevance, importance and recency into one prompt. FastAPI with JWT, Whisper speech-to-text and Coqui text-to-speech.</span></li>
 <li>My part<span>I contributed to the context orchestration that ranks candidate context and builds the structured prompt.</span></li>
-</ul>
-</div></section>
-
-<section class="band alt" id="talks" aria-labelledby="tk-h"><div class="wrap talks">
-<div>
-<h2 id="tk-h">Security awareness sessions</h2>
-<p class="big">I have given cyber and security awareness sessions, including at the inauguration of Cybersecurity Awareness Month at Maharashtra Police Headquarters.</p>
-</div>
-<ul class="list">
-<li>Cybersecurity Awareness Month inauguration<span>Presented at Maharashtra Police Headquarters, before the Chief Minister and DGP of Maharashtra.</span></li>
-<li>Cyber and security awareness sessions<span>Sessions I have run on cyber and security awareness.</span></li>
 </ul>
 </div></section>
 
