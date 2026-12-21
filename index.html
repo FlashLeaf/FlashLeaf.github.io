@@ -50,7 +50,7 @@ nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:12px max(5vw,18px)}
 nav b{font-weight:800;margin-right:auto;letter-spacing:-.02em}
 nav a{text-decoration:none;color:var(--dim);font-size:15px;padding:8px 0;white-space:nowrap}
-nav .nl{display:flex;gap:4px 24px;min-width:0}
+nav .nl{display:flex;gap:4px 24px;min-width:0}nav .nl a{flex:none}
 @media(max-width:760px){nav .wrap{flex-wrap:nowrap;gap:16px}nav b{flex:none}nav .nl{overflow-x:auto;gap:18px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}nav .nl::-webkit-scrollbar{display:none}}
 nav a:hover{color:var(--ink)}
 .btn{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 15px "Schibsted Grotesk",sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
@@ -260,7 +260,7 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--rule);color:var(--d
 </svg>
 <ul>
 <li>A virtual DHCP and TFTP environment for zero-touch provisioning, built on a Windows Server VM.</li>
-<li>New HPE Aruba switches used it to upgrade their firmware automatically, without hands-on setup.</li>
+<li>New HPE Aruba switches used it to upgrade their firmware automatically.</li>
 </ul>
 </article>
 </div>
